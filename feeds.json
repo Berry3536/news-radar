@@ -10,11 +10,12 @@
       "include_keywords": [],
       "exclude_keywords": [],
       "feeds": [
-        { "name": "The Decoder", "url": "https://the-decoder.com/feed/" },
-        { "name": "TechCrunch", "url": "https://techcrunch.com/category/artificial-intelligence/feed/" },
         { "name": "MIT Technology Review", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed" },
-        { "name": "AI타임스", "url": "https://www.aitimes.com/rss/allArticle.xml", "tz": "+09:00" },
-        { "name": "인공지능신문", "url": "https://www.aitimes.kr/rss/allArticle.xml", "tz": "+09:00" }
+        { "name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss" },
+        { "name": "TechCrunch", "url": "https://techcrunch.com/category/artificial-intelligence/feed/" },
+        { "name": "Ars Technica", "url": "https://arstechnica.com/ai/feed/" },
+        { "name": "WIRED", "url": "https://www.wired.com/feed/tag/ai/latest/rss" },
+        { "name": "AI타임스", "url": "https://www.aitimes.com/rss/S1N24.xml", "tz": "+09:00" }
       ]
     },
     {
@@ -23,11 +24,10 @@
       "include_keywords": [],
       "exclude_keywords": [],
       "feeds": [
-        { "name": "Semiconductor Engineering", "url": "https://semiengineering.com/feed/" },
-        { "name": "EE Times", "url": "https://www.eetimes.com/feed/" },
+        { "name": "Semiconductor Engineering", "url": "https://semiengineering.com/category/top-stories/feed/" },
         { "name": "Tom's Hardware", "url": "https://www.tomshardware.com/feeds/tag/semiconductors" },
-        { "name": "디일렉", "url": "https://www.thelec.kr/rss/S1N2.xml", "tz": "+09:00" },
-        { "name": "테크월드", "url": "https://www.epnc.co.kr/rss/S1N31.xml", "tz": "+09:00" }
+        { "name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/topic/semiconductors.rss" },
+        { "name": "디일렉", "url": "https://www.thelec.kr/rss/S1N2.xml", "tz": "+09:00" }
       ]
     },
     {
@@ -37,11 +37,12 @@
       "exclude_keywords": [],
       "feeds": [
         { "name": "Electrive", "url": "https://www.electrive.com/feed/" },
+        { "name": "WardsAuto", "url": "https://www.wardsauto.com/feeds/news/" },
         { "name": "Just Auto", "url": "https://www.just-auto.com/feed/" },
         { "name": "TechCrunch", "url": "https://techcrunch.com/category/transportation/feed/" },
-        { "name": "모터그래프", "url": "https://www.motorgraph.com/rss/allArticle.xml", "tz": "+09:00" },
+        { "name": "ICCT", "url": "https://theicct.org/feed/" },
         { "name": "전자신문", "url": "https://rss.etnews.com/17.xml" },
-        { "name": "ICCT", "url": "https://theicct.org/feed/" }
+        { "name": "디지털투데이", "url": "https://www.digitaltoday.co.kr/rss/S1N13.xml", "tz": "+09:00" }
       ]
     },
     {
@@ -56,10 +57,9 @@
       "exclude_keywords": [],
       "feeds": [
         { "name": "Energy-Storage.news", "url": "https://www.energy-storage.news/feed/" },
+        { "name": "ESS News", "url": "https://www.ess-news.com/category/grid-scale/feed/" },
         { "name": "Electrive", "url": "https://www.electrive.com/category/battery-fuel-cell/feed/" },
-        { "name": "CleanTechnica", "url": "https://cleantechnica.com/category/clean-transport-2/batteries/feed/" },
-        { "name": "ESS News", "url": "https://www.ess-news.com/feed/" },
-        { "name": "더구루", "url": "https://www.theguru.co.kr/data/rss/news.xml", "tz": "+09:00" },
+        { "name": "Canary Media", "url": "https://www.canarymedia.com/rss.rss" },
         { "name": "디일렉", "url": "https://www.thelec.kr/rss/allArticle.xml", "tz": "+09:00" }
       ]
     },
@@ -71,9 +71,9 @@
       "feeds": [
         { "name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss" },
         { "name": "The Robot Report", "url": "https://www.therobotreport.com/feed/" },
-        { "name": "로봇신문", "url": "https://www.irobotnews.com/rss/allArticle.xml", "tz": "+09:00" },
+        { "name": "로봇신문", "url": "https://www.irobotnews.com/rss/S1N1.xml", "tz": "+09:00" },
         { "name": "TechCrunch", "url": "https://techcrunch.com/category/robotics/feed/" },
-        { "name": "Robohub", "url": "https://robohub.org/feed/" }
+        { "name": "Science Robotics", "url": "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=scirobotics" }
       ]
     }
   ]
