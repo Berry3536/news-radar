@@ -27,7 +27,9 @@ uv run python -m http.server      # http://localhost:8000 에서 index.html 확�
 `data.json`은 git이 추적하지 않는다(RULE1). 네트워크가 막혔으면 배포본을 받아 화면만 확인한다:
 `git show origin/gh-pages:data.json > data.json`.
 
-피드 추가·변경은 `feeds.json`만 고친다(RULE3). 먼저 `uv run python aggregate.py --check`로 형식을 검사하고(네트워크 없음.
+피드 추가·변경은 `feeds.json`만 고친다(RULE3). 새 매체는 [DESIGN.md](DESIGN.md) "피드 선정" 기준으로 판정해 같은 곳의 표에
+운영 주체·등급·넣은 이유를 적는다(피드에 협찬·보도자료 글이 섞이면 그 글이 빠진 분류 피드를 고른다). 그다음
+`uv run python aggregate.py --check`로 형식을 검사하고(네트워크 없음.
 틀린 곳마다 `[ERROR] <위치>: <문제>`, RULE17), 로컬 `aggregate.py` 실행으로 새 피드가 `[OK]`이고 entry가 0이 아님을 본 뒤
 feature 브랜치 → develop → 릴리스.
 

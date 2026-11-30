@@ -43,8 +43,9 @@ AI · 반도체 · 자동차(전기차·자율주행·내연기관·국제 규�
 
 필터·기간·중복 제거의 정확한 규칙은 [docs/RULES.md](docs/RULES.md)의 RULE5~RULE8과 RULE18(태그·작성자로 거르기).
 카테고리마다 **그 주제의 피드**(전문 매체, 또는 매체의 주제별 RSS)를 넣는 것을 기본으로 하고, 여러 주제가 섞인
-피드는 `include_keywords`로 거른다(예: `배터리`의 더구루·디일렉 전체 기사). 글이 많은 피드 하나가 카테고리를 덮지
-않도록 피드별 상한 `max_items_per_feed`가 걸린다(RULE8).
+피드는 `include_keywords`로 거른다(예: `배터리`의 디일렉 전체 기사·Canary Media). 글이 많은 피드 하나가 카테고리를 덮지
+않도록 피드별 상한 `max_items_per_feed`가 걸린다(RULE8). 새 피드는 [docs/DESIGN.md](docs/DESIGN.md)의 "피드 선정" 기준
+(공식 기관·학회, 편집 책임이 분명한 언론·전문지)을 통과한 매체만 넣고, 같은 곳의 표에 운영 주체와 넣은 이유를 적는다.
 
 고친 뒤에는 `uv run python aggregate.py --check`로 형식을 검사한다(네트워크 없음). 키 오타·빠진 키·잘못된 값이 하나라도
 있으면 수집하지 않고 틀린 곳을 모두 `[ERROR]`로 알린다([docs/RULES.md](docs/RULES.md)의 RULE17).
