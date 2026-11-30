@@ -3,12 +3,16 @@
   "max_items_per_category": 40,
   "max_items_per_feed": 8,
   "feed_timeout_seconds": 30,
+  "exclude_tags": [
+    "sponsored", "Sponsored Content", "Type-sponsored", "Type-whitepaper", "Type-webinar", "webinar", "webinars",
+    "TechCrunch Events"
+  ],
   "categories": [
     {
       "key": "ai",
       "label": "AI",
       "include_keywords": [],
-      "exclude_keywords": [],
+      "exclude_keywords": ["brought to you by"],
       "feeds": [
         { "name": "MIT Technology Review", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed" },
         { "name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss" },
@@ -22,7 +26,7 @@
       "key": "semiconductor",
       "label": "반도체",
       "include_keywords": [],
-      "exclude_keywords": [],
+      "exclude_keywords": ["brought to you by"],
       "feeds": [
         { "name": "Semiconductor Engineering", "url": "https://semiengineering.com/category/top-stories/feed/" },
         { "name": "Tom's Hardware", "url": "https://www.tomshardware.com/feeds/tag/semiconductors" },
@@ -67,7 +71,7 @@
       "key": "robot",
       "label": "로봇",
       "include_keywords": [],
-      "exclude_keywords": [],
+      "exclude_keywords": ["brought to you by"],
       "feeds": [
         { "name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss" },
         { "name": "The Robot Report", "url": "https://www.therobotreport.com/feed/" },

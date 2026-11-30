@@ -2,7 +2,7 @@
 
 AI · 반도체 · 자동차(전기차·자율주행·내연기관·국제 규제) · 배터리 · 로봇 분야의 RSS를 **GitHub Actions가 주기적으로 수집**해
 **GitHub Pages**가 정적 페이지로 보여주는 **무료 · 서버리스** 개인용 대시보드(저장소 이름은 `news-radar`).
-백엔드/DB가 없으며, 운영은 `feeds.json` 한 파일만 고치면 된다.
+백엔드/DB가 없으며, 설정은 `feeds.json` 한 파일만 고치면 된다(코드 수정 없음).
 
 화면은 분야 칩, 제목·출처 검색, 분야별 기사 열(최신순)과 마지막 수집 시각(UTC)으로 되어 있다. 시스템 글꼴만 쓰며
 `data.json` 말고 외부 요청을 하지 않는다. 화면 구성은 [docs/DESIGN.md](docs/DESIGN.md)의 "구조".
@@ -34,7 +34,7 @@ AI · 반도체 · 자동차(전기차·자율주행·내연기관·국제 규�
       "include_keywords": ["battery", "배터리", "리튬"],  // 비면 전부 통과
       "exclude_keywords": [],    // 걸리면 제외
       "feeds": [
-        { "name": "Electrek", "url": "https://electrek.co/feed/" }
+        { "name": "Energy-Storage.news", "url": "https://www.energy-storage.news/feed/" }
       ]
     }
   ]
