@@ -525,6 +525,7 @@ def _never_called(calls):
         MINIMAL_CONFIG,
         {
             **aggregate.LIMIT_DEFAULTS,
+            "exclude_tags": ["sponsored", "TechCrunch Events"],
             "categories": [
                 {
                     "key": "ai",
@@ -574,6 +575,11 @@ BAD_TZS = {"KST": "KST", "+9": "+9", "+0900": "+0900", "iana": "Asia/Seoul", "nu
         pytest.param(("categories",), MISSING, "categories", id="categories-missing"),
         pytest.param(("categories",), {"key": "ai"}, "categories", id="categories-not-list"),
         pytest.param(("max_age_day",), 14, "max_age_day", id="top-unknown-key"),
+        pytest.param(("exclude_tags",), "sponsored", "exclude_tags", id="exclude-tags-string"),
+        pytest.param(("exclude_tags",), None, "exclude_tags", id="exclude-tags-null"),
+        pytest.param(("exclude_tags",), ["sponsored", ""], "exclude_tags[1]", id="exclude-tags-blank"),
+        pytest.param(("exclude_tag",), ["sponsored"], "exclude_tag", id="exclude-tags-typo"),
+        pytest.param((*CAT, "key"), "all", "categories[0](all).key", id="key-all-is-the-dashboard-view"),
         pytest.param(CAT, "ai", "categories[0]", id="category-not-object"),
         pytest.param((*CAT, "key"), MISSING, "categories[0].key", id="key-missing"),
         pytest.param((*CAT, "key"), "", "categories[0].key", id="key-empty"),
@@ -639,7 +645,8 @@ EVERY_LEVEL_WRONG = {
 }
 EVERY_LEVEL_WRONG_ERRORS = [
     "max_age_day: 알 수 없는 키입니다"
-    "(쓸 수 있는 키: max_age_days, max_items_per_category, max_items_per_feed, feed_timeout_seconds, categories)",
+    "(쓸 수 있는 키: max_age_days, max_items_per_category, max_items_per_feed, feed_timeout_seconds, exclude_tags, "
+    "categories)",
     'max_age_days: 0보다 큰 정수여야 합니다(값: "14")',
     'categories[0](ai).include_keywords: 문자열 목록이어야 합니다(값: "robot")',
     'categories[0](ai).feeds[0](A).url: http:// 또는 https://로 시작하고 호스트가 있는 URL이어야 합니다(값: "")',
@@ -1009,6 +1016,66 @@ def test_build_category_feeds_with_the_same_name_share_the_cap(monkeypatch):
     assert [i["title"] for i in out["items"]] == [f"{f} {i}" for i in range(4) for f in ("one", "two")]
 
 
+# --- exclude_tags: sponsored items marked only by a feed tag or the author (RULE18) ---------------
+
+RSS_LABELLED = """<?xml version="1.0"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>T</title>
+<item><title>Paid</title><link>https://a.example/1</link>
+  <category>Type-sponsored</category><category> AI </category><dc:creator>Vendor &amp;amp; Co</dc:creator></item>
+<item><title>News</title><link>https://a.example/2</link><author>staff@a.example (Jane Roe)</author></item>
+<item><title>Bare</title><link>https://a.example/3</link><category></category></item>
+</channel></rss>"""
+
+ATOM_LABELLED = """<?xml version="1.0"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>A</title>
+<entry><title>Promo</title><link href="https://a.example/e"/><id>e</id><updated>2026-11-30T00:00:00Z</updated>
+  <category term="Sponsored Content" label="Ad"/><author><name>TechCrunch Events</name></author></entry>
+</feed>"""
+
+
+def test_collect_feed_keeps_tags_and_author_as_labels():
+    # feedparser takes the document itself in place of a URL: no network.
+    rss = {i["title"]: i["labels"] for i in aggregate.collect_feed("T", RSS_LABELLED)}
+    assert rss == {"Paid": ["Type-sponsored", "AI", "Vendor & Co"], "News": ["staff@a.example (Jane Roe)"], "Bare": []}
+    atom = aggregate.collect_feed("T", ATOM_LABELLED)
+    assert atom[0]["labels"] == ["Sponsored Content", "TechCrunch Events"]  # Atom category term, not its label
+
+
+def _labelled(title, labels, dt, source="a"):
+    return {**_item(title, f"https://{source}/{title}", dt, source=source), "labels": labels}
+
+
+def test_build_category_drops_items_whose_tag_or_author_is_excluded(monkeypatch):
+    now = datetime.now(UTC)
+    a = [
+        _labelled("paid", ["AI", "sponsored"], now - timedelta(hours=1)),  # tag, other case than exclude_tags
+        _labelled("promo", ["TechCrunch  Events"], now - timedelta(hours=2)),  # author, spacing differs
+        _labelled("hackers", ["Security"], now - timedelta(hours=3)),  # "state-sponsored" in the title only
+        _labelled("lab", ["Sponsored Research"], now - timedelta(hours=4)),  # not the whole value: kept
+        _labelled("plain", [], now - timedelta(hours=5)),
+    ]
+    a[2]["title"] = "State-sponsored hackers"
+    cat = _feeds_by_name(monkeypatch, {"a": a})
+
+    out = aggregate.build_category(cat, max_age_days=14, max_items=10, exclude_tags=["Sponsored", "techcrunch events"])
+
+    assert [i["title"] for i in out["items"]] == ["State-sponsored hackers", "lab", "plain"]
+    assert all(set(i) == {"title", "link", "source", "published"} for i in out["items"])  # labels are not published
+    unfiltered = aggregate.build_category(cat, max_age_days=14, max_items=10)  # no exclude_tags: everything stays
+    assert len(unfiltered["items"]) == 5
+
+
+def test_build_category_items_dropped_by_tag_do_not_use_feed_slots(monkeypatch):
+    now = datetime.now(UTC)
+    a = [_labelled(f"webinar {i}", ["Type-webinar"], now - timedelta(minutes=i)) for i in range(3)]
+    a += [_labelled(f"news {i}", ["Robotics"], now - timedelta(hours=1, minutes=i)) for i in range(3)]
+    cat = _feeds_by_name(monkeypatch, {"a": a})
+
+    out = aggregate.build_category(cat, max_age_days=14, max_items=10, max_per_feed=2, exclude_tags=["Type-webinar"])
+
+    assert [i["title"] for i in out["items"]] == ["news 0", "news 1"]
+
+
 @pytest.mark.usefixtures("restore_socket_timeout")
 @pytest.mark.parametrize(
     ("limits", "expected"),
@@ -1019,7 +1086,7 @@ def test_main_passes_max_items_per_feed(tmp_path, monkeypatch, limits, expected)
     # All three limits reach build_category in the right place; a missing key takes its default (RULE3, RULE8).
     seen = []
 
-    def fake_build(cat, max_age_days, max_items, max_per_feed=None):
+    def fake_build(cat, max_age_days, max_items, max_per_feed=None, exclude_tags=None):
         seen.append((max_age_days, max_items, max_per_feed))
         return {"key": cat["key"], "label": cat["label"], "count": 1, "items": []}
 
@@ -1029,3 +1096,21 @@ def test_main_passes_max_items_per_feed(tmp_path, monkeypatch, limits, expected)
     _run_main(tmp_path, monkeypatch, config)
 
     assert seen == [expected]
+
+
+@pytest.mark.usefixtures("restore_socket_timeout")
+@pytest.mark.parametrize(("extra", "expected"), [({}, []), ({"exclude_tags": ["sponsored"]}, ["sponsored"])])
+def test_main_passes_exclude_tags_to_every_category(tmp_path, monkeypatch, extra, expected):
+    # exclude_tags is one top-level list for all categories; a missing key means nothing is dropped (RULE18).
+    seen = []
+
+    def fake_build(cat, max_age_days, max_items, max_per_feed=None, exclude_tags=None):
+        seen.append((cat["key"], exclude_tags))
+        return {"key": cat["key"], "label": cat["label"], "count": 1, "items": []}
+
+    monkeypatch.setattr(aggregate, "build_category", fake_build)
+    cats = [{"key": k, "label": k, "feeds": []} for k in ("a", "b")]
+
+    _run_main(tmp_path, monkeypatch, {**extra, "categories": cats})
+
+    assert seen == [("a", expected), ("b", expected)]

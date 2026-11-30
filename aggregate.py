@@ -12,6 +12,7 @@ feeds.json을 읽어 카테고리별 RSS 피드를 수집/정규화/필터링한
 - 수집 결과가 전체 0건이면 data.json을 쓰지 않고 1로 끝나 아무것도 배포하지 않는다(RULE16).
 - 수집 전에 feeds.json 형식을 검사해, 틀린 곳을 모두 [ERROR]로 남기고 1로 끝낸다(RULE17).
   `python aggregate.py --check`는 검사만 한다(네트워크 없음, CI).
+- 피드가 태그나 작성자로만 표시한 협찬·광고 글은 feeds.json exclude_tags로 거른다(RULE18).
 """
 
 from __future__ import annotations
@@ -45,8 +46,10 @@ TZ_OFFSET_RE = re.compile(r"([+-])([01]\d|2[0-3]):([0-5]\d)")
 # feeds.json에 쓸 수 있는 키 (RULE17). 그 밖의 키는 오타로 보고 거부한다.
 # 한도의 기본값은 키가 없을 때만 쓴다(RULE3).
 LIMIT_DEFAULTS = {"max_age_days": 14, "max_items_per_category": 40, "max_items_per_feed": 8, "feed_timeout_seconds": 30}
-CONFIG_KEYS = (*LIMIT_DEFAULTS, "categories")
+CONFIG_KEYS = (*LIMIT_DEFAULTS, "exclude_tags", "categories")
 CATEGORY_KEYS = ("key", "label", "include_keywords", "exclude_keywords", "feeds")
+# 대시보드가 "전체" 보기에 쓰는 값이라 카테고리 key로 쓰면 그 칩과 겹친다(index.html chipHtml("all", ...), DEFECT9).
+RESERVED_CATEGORY_KEYS = frozenset({"all"})
 FEED_KEYS = ("name", "url", "tz")
 
 
@@ -192,6 +195,26 @@ def dedup_key(link: str, title: str) -> str:
     return urlunsplit(parts._replace(path=parts.path.rstrip("/"), query="&".join(kept)))
 
 
+def label_key(value: str) -> str:
+    """태그·작성자와 exclude_tags를 비교하는 형태: 엔티티 해제, 공백 정리, 대소문자 무시 (RULE18)."""
+    return clean_text(value).casefold()
+
+
+def entry_labels(entry) -> list[str]:
+    """항목의 태그(RSS <category>, Atom category의 term)와 작성자. 비어 있거나 문자열이 아니면 뺀다 (RULE18)."""
+    values = [tag.get("term") for tag in entry.get("tags") or [] if hasattr(tag, "get")]
+    values.append(entry.get("author"))
+    return [clean_text(v) for v in values if isinstance(v, str) and v.strip()]
+
+
+def is_excluded_by_label(labels: list[str], excluded: frozenset[str]) -> bool:
+    """태그·작성자 하나라도 exclude_tags와 값 전체가 같으면(label_key 기준) True (RULE18).
+
+    부분 일치가 아니라서 제목의 "state-sponsored"나 "Sponsored Research Lab" 같은 태그는 "sponsored"에 걸리지 않는다.
+    """
+    return bool(excluded) and any(label_key(label) in excluded for label in labels)
+
+
 def passes_filters(text: str, include: list[str], exclude: list[str]) -> bool:
     """키워드 필터. text는 제목+요약(소문자 비교).
 
@@ -235,19 +258,28 @@ def collect_feed(name: str, url: str, tz: tzinfo = UTC) -> list[dict]:
                 "source": name,
                 "summary": summary,
                 "dt": dt,
+                "labels": entry_labels(entry),  # 거르는 데만 쓰고 내보내지 않는다 (RULE18)
             }
         )
     return items
 
 
-def build_category(cat: dict, max_age_days: int, max_items: int, max_per_feed: int | None = None) -> dict:
+def build_category(
+    cat: dict,
+    max_age_days: int,
+    max_items: int,
+    max_per_feed: int | None = None,
+    exclude_tags: list[str] | None = None,
+) -> dict:
     """카테고리 하나를 수집/필터/정렬/중복제거해 출력 형태로 만든다.
 
     max_per_feed가 있으면 최신순으로 피드(출처 이름)마다 그 건수까지만 남긴 뒤 카테고리 상한을 건다(RULE8).
+    exclude_tags의 값과 태그·작성자가 같은 항목은 버린다(RULE18).
     """
     cutoff = datetime.now(UTC) - timedelta(days=max_age_days)
     include = cat.get("include_keywords", []) or []
     exclude = cat.get("exclude_keywords", []) or []
+    excluded_labels = frozenset(label_key(tag) for tag in exclude_tags or [])
 
     seen: set[str] = set()
     collected: list[dict] = []
@@ -267,10 +299,13 @@ def build_category(cat: dict, max_age_days: int, max_items: int, max_per_feed: i
             # 1) 기간 필터 (날짜 None이면 유지)
             if item["dt"] is not None and item["dt"] < cutoff:
                 continue
-            # 2) 키워드 필터 (제목 + 요약)
+            # 2) 태그·작성자 필터 (협찬·광고 글, RULE18)
+            if is_excluded_by_label(item.get("labels", []), excluded_labels):
+                continue
+            # 3) 키워드 필터 (제목 + 요약)
             if not passes_filters(item["title"] + " " + item["summary"], include, exclude):
                 continue
-            # 3) 중복 제거
+            # 4) 중복 제거
             key = dedup_key(item["link"], item["title"])
             if key in seen:
                 continue
@@ -282,7 +317,7 @@ def build_category(cat: dict, max_age_days: int, max_items: int, max_per_feed: i
     collected.sort(key=lambda it: it["dt"] or far_past, reverse=True)
 
     # 피드별 상한: 글이 많은 피드 하나가 카테고리를 다 차지하지 않게 한다.
-    # 기간·키워드·중복 제거 뒤라 버려진 항목은 칸을 쓰지 않는다.
+    # 기간·태그·키워드·중복 제거 뒤라 버려진 항목은 칸을 쓰지 않는다.
     if max_per_feed is not None:
         per_feed: dict[str, int] = {}
         kept: list[dict] = []
@@ -405,6 +440,8 @@ def _check_category(cat: object, where: str, errors: list[str]) -> None:
     for field in ("key", "label"):
         if field in cat and not _is_text(cat[field]):
             errors.append(f"{where}.{field}: 비어 있지 않은 문자열이어야 합니다(값: {_show(cat[field])})")
+    if isinstance(cat.get("key"), str) and cat["key"] in RESERVED_CATEGORY_KEYS:  # list 같은 값은 해시되지 않는다
+        errors.append(f'{where}.key: 대시보드의 "전체" 보기가 쓰는 값이라 쓸 수 없습니다(값: {_show(cat["key"])})')
     for field in ("include_keywords", "exclude_keywords"):
         if field in cat:
             _check_keywords(cat[field], f"{where}.{field}", errors)
@@ -431,6 +468,8 @@ def validate_config(config: object) -> list[str]:
     for key in LIMIT_DEFAULTS:
         if key in config and not _is_positive_int(config[key]):
             errors.append(f"{key}: 0보다 큰 정수여야 합니다(값: {_show(config[key])})")
+    if "exclude_tags" in config:
+        _check_keywords(config["exclude_tags"], "exclude_tags", errors)
     categories = config.get("categories", [])
     if not isinstance(categories, list):
         errors.append(f"categories: 목록이어야 합니다(값: {_show(categories)})")
@@ -506,7 +545,11 @@ def main(argv: list[str] | None = None) -> int:
     for cat in config["categories"]:
         log(f"[CATEGORY] {cat['label']}")
         result = build_category(
-            cat, limits["max_age_days"], limits["max_items_per_category"], limits["max_items_per_feed"]
+            cat,
+            limits["max_age_days"],
+            limits["max_items_per_category"],
+            limits["max_items_per_feed"],
+            exclude_tags=config.get("exclude_tags", []),
         )
         total += result["count"]
         categories_out.append(result)

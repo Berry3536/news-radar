@@ -30,7 +30,7 @@ News Radar는 지금 최종 목표 GATE2를 향한다(GR1 pass, 2026-11-26). 게
 | 현재 티켓 | GATE2-T4, GATE2-T2 |
 | 마지막 GR | GR1 pass (2026-11-26) |
 | 최신 릴리스 | v1.2.0 (2026-11-26) |
-| 열린 결함 | 0 |
+| 열린 결함 | 1 (DEFECT9 → GATE2-T4) |
 | 다음 할 일 | GATE2-T4 → GATE2-T2(`exclude_tags` 값) → v1.3.0 → GR2 |
 
 ## 현재 작업
@@ -52,6 +52,7 @@ News Radar는 지금 최종 목표 GATE2를 향한다(GR1 pass, 2026-11-26). 게
 | DEFECT6 | 2026-11-10, GATE0 결함 리뷰: RULE12 대조(`git grep`), `.claude/CONVENTIONS.md` 43행 | stark-kit이 생성한 `.claude/CONVENTIONS.md`가 예시로 다른 비공개 저장소의 이름과 그 안의 파일 경로를 담고 있다(RULE12 "비공개 정보를 커밋하지 않는다"와 다름) | 2026-10-14(`dd59233`)부터 공개 레포의 `master`·`develop`에 있다. 토큰·자격 증명은 아니다. 고쳐도 git 이력에는 남는다(이력은 다시 쓰지 않는다) | fixed by GATE1-T7 |
 | DEFECT7 | 2026-11-25, GR1 검토(verifier): `aggregate.py` `parse_date`(시간대 없는 시각을 피드 `tz`로 옮기는 줄) | 시간대 없는 시각을 피드 `tz`로 옮길 때 날짜 범위를 넘으면(`+09:00` 피드의 `0001-01-01 00:00:00`, `-05:00` 피드의 `9999-12-31 23:59:59`) `OverflowError`가 항목 처리 밖으로 나가 그 피드 전체가 `[FAIL]`이 된다(RULE4·RULE6과 다름). GATE1-T3가 만든 경로 | 그런 항목 하나가 든 피드는 그 실행에서 0건. 실제 피드에서는 관찰되지 않았다. GATE0에서 기각한 극단 날짜와 같은 부류지만 T3 전에는 피드가 실패하지 않았고 T3의 의도(범위를 넘는 날짜 하나가 피드를 실패시키지 않는다)와도 다르다 | fixed by GATE1-T11 |
 | DEFECT8 | 2026-11-26, GATE2-T3 작업 중 (`index.html` `.grid`의 `display: grid`) | 검색 결과가 0건이면 `showNotice`가 그리드에 `hidden`을 주지만, 작성자 CSS `.grid { display: grid }`가 브라우저 기본 `[hidden] { display: none }`을 이겨 그리드가 숨겨지지 않는다 | "검색 결과가 없습니다" 안내 아래에 직전 목록(예: 192건)이 그대로 남아, 검색이 아무것도 거르지 않은 것처럼 보인다. v1.2.0 배포본에서 재현(Edge, `hidden`인데 계산된 `display`는 `grid`). 수집·배포는 정상 | fixed by GATE2-T3 |
+| DEFECT9 | 2026-11-30, GR2 검토(verifier, `aggregate.py` `validate_config`와 `index.html` `chipHtml("all", ...)`) | `feeds.json` 형식 검사(RULE17)가 카테고리 `key` `"all"`을 받는데, 대시보드는 같은 값을 "전체" 보기에 쓴다 | 그런 카테고리를 넣으면 "전체" 칩과 그 카테고리 칩이 함께 선택되고, 그 칩을 눌러도 모든 열이 보인다(Edge 재현). 지금 `feeds.json`에는 없다 | open → GATE2-T4 |
 
 ## GATE0 — 현황 진단 (2026-11-04, 결함 리뷰 2026-11-10)
 
@@ -210,7 +211,7 @@ GR1이 GATE2를 위해 정해야 할 것: GATE0 관찰로 남긴 RULE 공백(0�
 | GATE2-T1 | `feeds.json` 형식 검사: 필수 키(`key`·`label`·`feeds[].name`·`feeds[].url`), 형식(키워드는 문자열 목록, 숫자 한도는 양의 정수, `tz`는 `±HH:MM`), 카테고리 `key` 중복, 피드 URL 스킴. 잘못된 곳을 모두 `[ERROR]`로 남기고 종료 코드 1. CI 단계 추가. 새 RULE17, DESIGN 오류 모델 갱신 | — (GR1 결정) | — | done (RULE17) |
 | GATE2-T2 | 피드 신뢰도 재선정: 선정 기준(공식 기관·학회, 편집 책임이 분명한 언론·전문지; 개인 블로그·보도자료 재배포·출처 없는 "단독" 위주 매체 제외)을 DESIGN에 적고, 27개 피드 대조와 분야별 대체 후보 실수집(RSS/Atom만, RULE13). 후보 목록은 사용자가 확정 | — (2026-11-26 사용자 결정) | T1, T4 | in progress |
 | GATE2-T3 | 대시보드 디자인과 제품 이름 "테크 노트": 공유 PPT의 디자인 언어로 `index.html`을 바꾸고 외부 글꼴을 뺀다(RULE10·RULE11 유지). README·DESIGN의 이름과 화면 설명, QA2 갱신. 칩 건수도 escape한다(GATE0에서 기각한 항목이 함께 막힘). 로컬 미리보기는 2026-11-26 사용자 확인 | DEFECT8 | — | done |
-| GATE2-T4 | 협찬·공급사 글 거르기: 피드가 태그나 작성자로만 표시하는 협찬·백서·웨비나·자사 판촉 글(IEEE Spectrum `Type-sponsored`·`Type-whitepaper`·`Type-webinar`, MIT Technology Review `sponsored`, The Robot Report `Sponsored Content`, Energy-Storage.news `webinar`, 작성자 `TechCrunch Events`)을 `feeds.json` 최상위 `exclude_tags`로 거른다. 키워드 필터(RULE5)는 제목·요약만 봐서 못 거른다. 새 RULE18, RULE17 키 목록, 테스트 | — (2026-11-30 사용자 결정) | — | in progress |
+| GATE2-T4 | 협찬·공급사 글 거르기: 피드가 태그나 작성자로만 표시하는 협찬·백서·웨비나·자사 판촉 글(IEEE Spectrum `Type-sponsored`·`Type-whitepaper`·`Type-webinar`, MIT Technology Review `sponsored`, The Robot Report `Sponsored Content`, Energy-Storage.news `webinar`, 작성자 `TechCrunch Events`)을 `feeds.json` 최상위 `exclude_tags`로 거른다. 키워드 필터(RULE5)는 제목·요약만 봐서 못 거른다. 새 RULE18, RULE17 키 목록, 테스트. 같은 형식 검사에서 카테고리 `key` `all`을 거부한다 | DEFECT9 | — | in progress |
 
 GATE2 밖(새 범위 결정이 필요한 것, 결함이 아님): 정시 수집(RULE14), RSS/Atom 없는 소스의 스크래핑(RULE13),
 서버·DB·과거 수집 이력 보관(RULE15), 알림·계정 같은 새 기능.
