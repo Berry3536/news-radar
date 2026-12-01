@@ -27,15 +27,15 @@ News Radar는 지금 최종 목표 GATE2를 향한다(GR1 pass, 2026-11-26). 게
 | | |
 |---|---|
 | 현재 게이트 | **GATE2** |
-| 현재 티켓 | GATE2-T2 |
+| 현재 티켓 | 없음 |
 | 마지막 GR | GR1 pass (2026-11-26) |
 | 최신 릴리스 | v1.2.0 (2026-11-26) |
 | 열린 결함 | 0 |
-| 다음 할 일 | GATE2-T2 → v1.3.0(QA1~QA4) → GR2 판정안 |
+| 다음 할 일 | v1.3.0(QA1~QA4) → GR2 판정안 |
 
 ## 현재 작업
 
-- **GATE2-T2** 피드 신뢰도 재선정 (진행 중, 2026-11-30 사용자 확정). T4 뒤에 `exclude_tags` 값을 넣어 낸다.
+없음
 
 ## 결함
 
@@ -206,7 +206,7 @@ GR1이 GATE2를 위해 정해야 할 것: GATE0 관찰로 남긴 RULE 공백(0�
 | 티켓 | 작업 | 닫는 결함 | 선행 | 상태 |
 |---|---|---|---|---|
 | GATE2-T1 | `feeds.json` 형식 검사: 필수 키(`key`·`label`·`feeds[].name`·`feeds[].url`), 형식(키워드는 문자열 목록, 숫자 한도는 양의 정수, `tz`는 `±HH:MM`), 카테고리 `key` 중복, 피드 URL 스킴. 잘못된 곳을 모두 `[ERROR]`로 남기고 종료 코드 1. CI 단계 추가. 새 RULE17, DESIGN 오류 모델 갱신 | — (GR1 결정) | — | done (RULE17) |
-| GATE2-T2 | 피드 신뢰도 재선정: 선정 기준(공식 기관·학회, 편집 책임이 분명한 언론·전문지; 개인 블로그·보도자료 재배포·출처 없는 "단독" 위주 매체 제외)을 DESIGN에 적고, 27개 피드 대조와 분야별 대체 후보 실수집(RSS/Atom만, RULE13). 후보 목록은 사용자가 확정 | — (2026-11-26 사용자 결정) | T1, T4 | in progress |
+| GATE2-T2 | 피드 신뢰도 재선정: 선정 기준(공식 기관·학회, 편집 책임이 분명한 언론·전문지; 개인 블로그·보도자료 재배포·출처 없는 "단독" 위주 매체 제외)을 DESIGN에 적고, 27개 피드 대조와 분야별 대체 후보 실수집(RSS/Atom만, RULE13). 후보 목록은 사용자가 확정 | — (2026-11-26 사용자 결정) | T1, T4 | done (2026-11-30 사용자 확정: 정책 미공개 대표 매체는 B로 인정, EE Times·더구루 제외, TechCrunch·Tom's Hardware 유지, 남긴 피드의 협찬 글은 `exclude_tags`·`exclude_keywords`로 거름(T4). 2026-12-01 사용자 결정: The Robot Report의 태그 없는 자사 행사 판촉과 ESS News는 사용자 승인 예외. 뺀 곳 The Decoder·인공지능신문·테크월드·EE Times·모터그래프·CleanTechnica·더구루·Robohub, 더한 곳 IEEE Spectrum(AI·반도체)·Ars Technica·WIRED·WardsAuto·디지털투데이·Canary Media·Science Robotics, 분류 피드로 바꾼 곳 AI타임스·Semiconductor Engineering·ESS News·로봇신문. 피드 27개 그대로. 2026-11-30 원문 시뮬레이션 AI 40·반도체 25·자동차 40·배터리 31·로봇 29건, 거른 항목 오탐 0. verifier 3회: 11-30 FAIL 6건·FAIL(범위) → 수정, 12-01 PASS with notes(Low 2건 → 수정). QA3는 v1.3.0) |
 | GATE2-T3 | 대시보드 디자인과 제품 이름 "테크 노트": 공유 PPT의 디자인 언어로 `index.html`을 바꾸고 외부 글꼴을 뺀다(RULE10·RULE11 유지). README·DESIGN의 이름과 화면 설명, QA2 갱신. 칩 건수도 escape한다(GATE0에서 기각한 항목이 함께 막힘). 로컬 미리보기는 2026-11-26 사용자 확인 | DEFECT8 | — | done |
 | GATE2-T4 | 협찬·공급사 글 거르기: 피드가 태그나 작성자로만 표시하는 협찬·백서·웨비나·자사 판촉 글(IEEE Spectrum `Type-sponsored`·`Type-whitepaper`·`Type-webinar`, MIT Technology Review `sponsored`, The Robot Report `Sponsored Content`, Energy-Storage.news `webinar`, 작성자 `TechCrunch Events`)을 `feeds.json` 최상위 `exclude_tags`로 거른다. 키워드 필터(RULE5)는 제목·요약만 봐서 못 거른다. 새 RULE18, RULE17 키 목록, 테스트. 같은 형식 검사에서 카테고리 `key` `all`을 거부한다 | DEFECT9 | — | done (RULE18. verifier 2026-11-30 PASS with notes: 작성자 여럿·email 형태, 테스트 3개 → 수정; 2026-12-01 재검토 PASS with notes: CLAUDE.md RULE3 문장 → 수정) |
 
