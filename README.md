@@ -46,6 +46,7 @@ AI · 반도체 · 자동차(전기차·자율주행·내연기관·국제 규�
 피드는 `include_keywords`로 거른다(예: `배터리`의 디일렉 전체 기사·Canary Media). 글이 많은 피드 하나가 카테고리를 덮지
 않도록 피드별 상한 `max_items_per_feed`가 걸린다(RULE8). 새 피드는 [docs/DESIGN.md](docs/DESIGN.md)의 "피드 선정" 기준
 (공식 기관·학회, 편집 책임이 분명한 언론·전문지)을 통과한 매체만 넣고, 같은 곳의 표에 운영 주체와 넣은 이유를 적는다.
+기준에 맞지 않는데도 넣기로 한 피드는 표에 "사용자 승인 예외"로 적는다.
 
 고친 뒤에는 `uv run python aggregate.py --check`로 형식을 검사한다(네트워크 없음). 키 오타·빠진 키·잘못된 값이 하나라도
 있으면 수집하지 않고 틀린 곳을 모두 `[ERROR]`로 알린다([docs/RULES.md](docs/RULES.md)의 RULE17).
