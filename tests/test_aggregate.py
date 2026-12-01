@@ -1022,7 +1022,7 @@ RSS_LABELLED = """<?xml version="1.0"?>
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>T</title>
 <item><title>Paid</title><link>https://a.example/1</link>
   <category>Type-sponsored</category><category> AI </category><dc:creator>Vendor &amp;amp; Co</dc:creator></item>
-<item><title>News</title><link>https://a.example/2</link><author>staff@a.example (Jane Roe)</author></item>
+<item><title>News</title><link>https://a.example/2</link><author>staff@example.com (Jane Roe)</author></item>
 <item><title>Bare</title><link>https://a.example/3</link><category></category></item>
 </channel></rss>"""
 
@@ -1036,9 +1036,40 @@ ATOM_LABELLED = """<?xml version="1.0"?>
 def test_collect_feed_keeps_tags_and_author_as_labels():
     # feedparser takes the document itself in place of a URL: no network.
     rss = {i["title"]: i["labels"] for i in aggregate.collect_feed("T", RSS_LABELLED)}
-    assert rss == {"Paid": ["Type-sponsored", "AI", "Vendor & Co"], "News": ["staff@a.example (Jane Roe)"], "Bare": []}
+    # the author string as feedparser gives it, then each author's name; a value is listed once
+    news = ["staff@example.com (Jane Roe)", "Jane Roe"]
+    assert rss == {"Paid": ["Type-sponsored", "AI", "Vendor & Co"], "News": news, "Bare": []}
     atom = aggregate.collect_feed("T", ATOM_LABELLED)
     assert atom[0]["labels"] == ["Sponsored Content", "TechCrunch Events"]  # Atom category term, not its label
+
+
+ATOM_AUTHORS = """<?xml version="1.0"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>A</title>
+<entry><title>Two</title><link href="https://a.example/t"/><id>t</id><updated>2026-11-30T00:00:00Z</updated>
+  <author><name>TechCrunch Events</name></author><author><name>Jane Roe</name></author></entry>
+<entry><title>Email</title><link href="https://a.example/e"/><id>e</id><updated>2026-11-30T00:00:00Z</updated>
+  <author><name>TechCrunch Events</name><email>events@techcrunch.com</email></author></entry>
+</feed>"""
+
+RSS_AUTHORS = """<?xml version="1.0"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>T</title>
+<item><title>Two</title><link>https://a.example/t</link>
+  <dc:creator>TechCrunch Events</dc:creator><dc:creator>Jane Roe</dc:creator></item>
+<item><title>Email</title><link>https://a.example/e</link>
+  <author>events@techcrunch.com (TechCrunch Events)</author></item>
+</channel></rss>"""
+
+
+@pytest.mark.parametrize("doc", [ATOM_AUTHORS, RSS_AUTHORS], ids=["atom", "rss"])
+def test_collect_feed_labels_each_author_by_name(doc):
+    # feedparser's author string holds only the last of several authors, and the email too when there is one;
+    # each author's name is a label of its own, so an exclude_tags author still matches (RULE18).
+    items = {i["title"]: i["labels"] for i in aggregate.collect_feed("T", doc)}
+    excluded = frozenset({aggregate.label_key("TechCrunch Events")})
+
+    assert set(items) == {"Two", "Email"}
+    assert all(aggregate.is_excluded_by_label(labels, excluded) for labels in items.values())
+    assert "Jane Roe" in items["Two"]
 
 
 def _labelled(title, labels, dt, source="a"):
@@ -1074,6 +1105,33 @@ def test_build_category_items_dropped_by_tag_do_not_use_feed_slots(monkeypatch):
     out = aggregate.build_category(cat, max_age_days=14, max_items=10, max_per_feed=2, exclude_tags=["Type-webinar"])
 
     assert [i["title"] for i in out["items"]] == ["news 0", "news 1"]
+
+
+def test_build_category_drops_by_tag_before_dedup(monkeypatch):
+    # The same article in two feeds, tagged sponsored only in the feed listed first: that copy is dropped
+    # before dedup, so it does not hold the dedup key and the untagged copy stays (RULE18 order, RULE7).
+    when = datetime.now(UTC) - timedelta(hours=1)
+    first = {**_item("Story", "https://news.example/story", when, source="a"), "labels": ["Sponsored"]}
+    second = {**_item("Story", "https://news.example/story", when, source="b"), "labels": ["Robotics"]}
+    cat = _feeds_by_name(monkeypatch, {"a": [first], "b": [second]})
+
+    out = aggregate.build_category(cat, max_age_days=14, max_items=10, exclude_tags=["sponsored"])
+
+    assert [(i["title"], i["source"]) for i in out["items"]] == [("Story", "b")]
+
+
+def test_build_category_unescapes_entities_in_exclude_tags(monkeypatch):
+    # exclude_tags values are compared the way labels are: "&amp;" in feeds.json matches the tag "Vendor & Co" (RULE18).
+    now = datetime.now(UTC)
+    a = [
+        _labelled("vendor", ["Vendor & Co"], now - timedelta(hours=1)),
+        _labelled("news", ["AI"], now - timedelta(hours=2)),
+    ]
+    cat = _feeds_by_name(monkeypatch, {"a": a})
+
+    out = aggregate.build_category(cat, max_age_days=14, max_items=10, exclude_tags=["Vendor &amp; Co"])
+
+    assert [i["title"] for i in out["items"]] == ["news"]
 
 
 @pytest.mark.usefixtures("restore_socket_timeout")

@@ -201,10 +201,16 @@ def label_key(value: str) -> str:
 
 
 def entry_labels(entry) -> list[str]:
-    """항목의 태그(RSS <category>, Atom category의 term)와 작성자. 비어 있거나 문자열이 아니면 뺀다 (RULE18)."""
+    """항목의 태그(RSS <category>, Atom category의 term)와 작성자. 비어 있거나 문자열이 아니면 뺀다 (RULE18).
+
+    작성자는 feedparser의 author 문자열과 authors의 이름 하나하나를 모두 넣는다. author에는 작성자가 여럿이면
+    마지막 사람만 있고, email이 있으면 "이름 (email)"·"email (이름)" 꼴이라 이름만 적은 exclude_tags와 맞지 않는다.
+    """
     values = [tag.get("term") for tag in entry.get("tags") or [] if hasattr(tag, "get")]
     values.append(entry.get("author"))
-    return [clean_text(v) for v in values if isinstance(v, str) and v.strip()]
+    values += [person.get("name") for person in entry.get("authors") or [] if hasattr(person, "get")]
+    labels = [clean_text(v) for v in values if isinstance(v, str) and v.strip()]
+    return list(dict.fromkeys(labels))  # 같은 값은 한 번만(author와 authors가 대개 겹친다), 순서 유지
 
 
 def is_excluded_by_label(labels: list[str], excluded: frozenset[str]) -> bool:
