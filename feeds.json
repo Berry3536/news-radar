@@ -5,7 +5,7 @@
   "feed_timeout_seconds": 30,
   "exclude_tags": [
     "sponsored", "Sponsored Content", "Type-sponsored", "Type-whitepaper", "Type-webinar", "webinar", "webinars",
-    "TechCrunch Events"
+    "eBooks", "publications", "TechCrunch Events"
   ],
   "categories": [
     {
