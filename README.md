@@ -1,8 +1,11 @@
-# 기술뉴스 레이더 (Tech News Radar)
+# 테크 노트 (Tech Note)
 
 AI · 반도체 · 자동차(전기차·자율주행·내연기관·국제 규제) · 배터리 · 로봇 분야의 RSS를 **GitHub Actions가 주기적으로 수집**해
-**GitHub Pages**가 정적 페이지로 보여주는 **무료 · 서버리스** 개인용 대시보드.
-백엔드/DB가 없으며, 운영은 `feeds.json` 한 파일만 고치면 된다.
+**GitHub Pages**가 정적 페이지로 보여주는 **무료 · 서버리스** 개인용 대시보드(저장소 이름은 `news-radar`).
+백엔드/DB가 없으며, 설정은 `feeds.json` 한 파일만 고치면 된다(코드 수정 없음).
+
+화면은 분야 칩, 제목·출처 검색, 분야별 기사 열(최신순)과 마지막 수집 시각(UTC)으로 되어 있다. 시스템 글꼴만 쓰며
+`data.json` 말고 외부 요청을 하지 않는다. 화면 구성은 [docs/DESIGN.md](docs/DESIGN.md)의 "구조".
 
 ## 아키텍처
 
@@ -22,7 +25,8 @@ AI · 반도체 · 자동차(전기차·자율주행·내연기관·국제 규�
   "max_age_days": 14,            // 이보다 오래된 항목 제외(날짜 미상은 유지)
   "max_items_per_category": 40,  // 카테고리당 최대 노출 수
   "max_items_per_feed": 8,       // 카테고리 안에서 피드 하나의 최대 노출 수
-  "feed_timeout_seconds": 30,    // 피드 요청 타임아웃(초, 0보다 커야 함), 넘으면 그 피드만 건너뜀
+  "feed_timeout_seconds": 30,    // 피드 요청 타임아웃(초, 0보다 큰 정수), 넘으면 그 피드만 건너뜀
+  "exclude_tags": ["sponsored"], // 피드의 태그·작성자가 이 값과 같으면 제외(협찬·광고 글), 모든 카테고리
   "categories": [
     {
       "key": "battery",          // 내부 식별자(고유)
@@ -30,17 +34,22 @@ AI · 반도체 · 자동차(전기차·자율주행·내연기관·국제 규�
       "include_keywords": ["battery", "배터리", "리튬"],  // 비면 전부 통과
       "exclude_keywords": [],    // 걸리면 제외
       "feeds": [
-        { "name": "Electrek", "url": "https://electrek.co/feed/" }
+        { "name": "Energy-Storage.news", "url": "https://www.energy-storage.news/feed/" }
       ]
     }
   ]
 }
 ```
 
-필터·기간·중복 제거의 정확한 규칙은 [docs/RULES.md](docs/RULES.md)의 RULE5~RULE8.
+필터·기간·중복 제거의 정확한 규칙은 [docs/RULES.md](docs/RULES.md)의 RULE5~RULE8과 RULE18(태그·작성자로 거르기).
 카테고리마다 **그 주제의 피드**(전문 매체, 또는 매체의 주제별 RSS)를 넣는 것을 기본으로 하고, 여러 주제가 섞인
-피드는 `include_keywords`로 거른다(예: `배터리`의 더구루·디일렉 전체 기사). 글이 많은 피드 하나가 카테고리를 덮지
-않도록 피드별 상한 `max_items_per_feed`가 걸린다(RULE8).
+피드는 `include_keywords`로 거른다(예: `배터리`의 디일렉 전체 기사·Canary Media). 글이 많은 피드 하나가 카테고리를 덮지
+않도록 피드별 상한 `max_items_per_feed`가 걸린다(RULE8). 새 피드는 [docs/DESIGN.md](docs/DESIGN.md)의 "피드 선정" 기준
+(공식 기관·학회, 편집 책임이 분명한 언론·전문지)을 통과한 매체만 넣고, 같은 곳의 표에 운영 주체와 넣은 이유를 적는다.
+기준에 맞지 않는데도 넣기로 한 피드는 표에 "사용자 승인 예외"로 적는다.
+
+고친 뒤에는 `uv run python aggregate.py --check`로 형식을 검사한다(네트워크 없음). 키 오타·빠진 키·잘못된 값이 하나라도
+있으면 수집하지 않고 틀린 곳을 모두 `[ERROR]`로 알린다([docs/RULES.md](docs/RULES.md)의 RULE17).
 
 ## 동작/한계 · 주의사항
 

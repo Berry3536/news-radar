@@ -12,7 +12,7 @@ git config core.hooksPath .githooks       # 새 clone에서 한 번: gitflow 가
 ```powershell
 uv run ruff check .
 uv run pytest
-uv run python -c "import json; json.load(open('feeds.json', encoding='utf-8'))"
+uv run python aggregate.py --check
 git diff --check
 ```
 
@@ -27,7 +27,11 @@ uv run python -m http.server      # http://localhost:8000 에서 index.html 확�
 `data.json`은 git이 추적하지 않는다(RULE1). 네트워크가 막혔으면 배포본을 받아 화면만 확인한다:
 `git show origin/gh-pages:data.json > data.json`.
 
-피드 추가·변경은 `feeds.json`만 고친다(RULE3). 로컬 `aggregate.py` 실행으로 새 피드가 `[OK]`이고 entry가 0이 아님을 본 뒤
+피드 추가·변경의 설정은 `feeds.json`만 고친다(코드 수정 없음, RULE3). 새 매체는 [DESIGN.md](DESIGN.md) "피드 선정" 기준으로 판정해 같은 곳의 표에
+운영 주체·등급·넣은 이유를 적는다. 피드에 협찬·웨비나·판촉 글이 섞이면 원문의 태그·작성자를 보고 `exclude_tags`(RULE18)나
+카테고리 `exclude_keywords`로 거르고, 거를 수 없으면 그 글이 빠진 분류 피드를 고른다. 그다음
+`uv run python aggregate.py --check`로 형식을 검사하고(네트워크 없음.
+틀린 곳마다 `[ERROR] <위치>: <문제>`, RULE17), 로컬 `aggregate.py` 실행으로 새 피드가 `[OK]`이고 entry가 0이 아님을 본 뒤
 feature 브랜치 → develop → 릴리스.
 
 ## 운영
@@ -63,7 +67,8 @@ git fetch origin gh-pages; git show origin/gh-pages:data.json | Select-Object -F
    `disabled_inactivity`면 60일 비활성(아래), `disabled_manually`면 누군가 끈 것.
 2. 마지막 run의 실패 단계: `gh run view <run-id> --repo Berry3536/news-radar --log-failed`.
    - `Install dependencies`: `uv.lock`과 `pyproject.toml` 불일치(`uv sync --locked`). develop에서 `uv lock` 후 릴리스.
-   - `Aggregate feeds`: `feeds.json` 로드 실패나 값 오류, 또는 전체 0건(`[ERROR]`, RULE16). 직전 배포본이 남아 있다.
+   - `Aggregate feeds`: `feeds.json` 로드 실패나 형식 오류(`[ERROR] <위치>: <문제>`, RULE17), 또는 전체 0건(`[ERROR]`, RULE16).
+     직전 배포본이 남아 있다.
      0건이면 로그의 `[FAIL]`·`0 entries`로 피드 상태를, 키워드 필터를 확인한다. 일시적인 피드 장애면 다음 예약 실행을 기다리고,
      `feeds.json` 문제면 고쳐 핫픽스.
    - `Publish to gh-pages`: 쓰기 권한. 처음 설정 3번을 확인.
@@ -102,14 +107,14 @@ gh workflow run update.yml --repo Berry3536/news-radar --ref master
 
 ## QA
 
-자동: CI(ruff · `py_compile` · pytest · `feeds.json` 파싱), develop·master push와 PR마다.
+자동: CI(ruff · `py_compile` · pytest · `feeds.json` 형식 검사 `aggregate.py --check`), develop·master push와 PR마다.
 
 수동(릴리스 머지 뒤):
 
 | QA | 확인 | 통과 기준 |
 |---|---|---|
 | QA1 | `master`로 수동 실행 1회(`gh workflow run update.yml --repo Berry3536/news-radar --ref master`) | run 성공, 로그 `[FAIL]` 0(있으면 원인 기록), `[DONE] 총 N건`의 N > 0 |
-| QA2 | Pages 대시보드 | pages-build-deployment 성공, 카테고리 칩 5개, "last sync"가 QA1 실행 시각이고 배포본 `data.json`의 `generated_at`(UTC)과 분 단위까지 같다, 검색어 입력 시 목록이 줄어든다 |
+| QA2 | Pages 대시보드 | pages-build-deployment 성공, 제목 "테크 노트", 카테고리 칩 5개("전체" 제외), 짙은 칸의 "LAST SYNC"가 QA1 실행 시각이고 배포본 `data.json`의 `generated_at`(UTC)과 분 단위까지 같다, 검색어 입력 시 목록이 줄어들고 결과가 없으면 안내만 남는다, 개발자 도구 Network에 `data.json` 말고 외부 요청이 없다 |
 | QA3 | `feeds.json`을 바꾼 릴리스만 | 새·바뀐 피드가 QA1 로그에 `[OK]`이고 entry가 0이 아니다 |
 | QA4 | 배포본 `data.json` | 카테고리마다 출처(`source`)별 건수가 `max_items_per_feed` 이하, 카테고리 건수가 `max_items_per_category` 이하(RULE8) |
 
@@ -117,7 +122,8 @@ gh workflow run update.yml --repo Berry3536/news-radar --ref master
 
 | 버전 | 날짜 | 상태 | 내용 |
 |---|---|---|---|
-| v1.2.0 | 2026-11-26 | draft | GATE1 목표 릴리스: 카테고리 AI·반도체·자동차·배터리·로봇 5개와 피드 27개(GATE1-T10), 피드별 상한 8(RULE8, GATE1-T9), 피드 타임아웃 30초·job 15분(DEFECT4), http(s) 링크만(DEFECT5), 전체 0건이면 배포하지 않음(RULE16), master 실행만 배포(GATE1-T8), 범위를 넘는 날짜는 그 항목만 날짜 미상(DEFECT7) |
+| v1.3.0 | 2026-12-01 | draft | GATE2 목표 릴리스: 제품 이름 "테크 노트"와 새 디자인, 외부 글꼴 없음(RULE10, GATE2-T3), 검색 0건이면 안내만(DEFECT8), 피드 27개를 공신력 기준으로 재선정(GATE2-T2, DESIGN "피드 선정"), 태그·작성자로 협찬 글 거르기(RULE18, GATE2-T4), 수집 전 `feeds.json` 형식 검사와 `--check`(RULE17, GATE2-T1), 카테고리 key `all` 거부(DEFECT9) |
+| v1.2.0 | 2026-11-26 | published | GATE1 목표 릴리스: 카테고리 AI·반도체·자동차·배터리·로봇 5개와 피드 27개(GATE1-T10), 피드별 상한 8(RULE8, GATE1-T9), 피드 타임아웃 30초·job 15분(DEFECT4), http(s) 링크만(DEFECT5), 전체 0건이면 배포하지 않음(RULE16), master 실행만 배포(GATE1-T8), 범위를 넘는 날짜는 그 항목만 날짜 미상(DEFECT7) |
 | v1.1.0 | 2026-11-24 | published | GATE1 중간 릴리스: 국내 피드 기사 누락(DEFECT2)과 발행 시각 9시간 오차(DEFECT3), "last sync" UTC 표시(DEFECT1), 공용 규약 문서 예시 정리(DEFECT6). Dependabot은 Python 패키지 월 1회. 남은 GATE1 티켓은 v1.2.0 |
 | v1.0.1 | 2026-11-03 | published | 정비 릴리스: 수집 로직 테스트 16개, Dependabot 자동 머지 워크플로, 개발 도구 갱신(setup-uv 10.3.3, ruff 0.17.3, pytest 9.2.0). 대시보드·수집 방식은 v1.0.0과 같다 |
 | v1.0.0 | 2026-10-14 | 태그만(GitHub Release 없음) | 첫 릴리스: `gh-pages` 배포 전환(RULE1·RULE2), uv·단독 CI, stark-kit 도입 |
