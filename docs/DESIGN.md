@@ -57,7 +57,7 @@ UTC로, DEFECT1)와 전체 건수. 본문은 카테고리마다 열 하나로, �
 1. `update.yml`이 체크아웃하고(예약 실행은 기본 브랜치 `master`, 수동 실행은 고른 ref) `uv sync --locked` 후 `aggregate.py`를
    실행한다.
 2. `aggregate.py`가 `feeds.json` 형식을 검사하고(RULE17, 틀린 곳이 있으면 수집하지 않고 종료 코드 1) 카테고리마다 피드를 읽어,
-   항목마다 기간(RULE6) → 키워드(RULE5) → 중복(RULE7) 순으로 거른 뒤 최신순 정렬, 피드별 상한, 카테고리 상한(RULE8)을 적용해
+   항목마다 기간(RULE6) → 태그·작성자(RULE18) → 키워드(RULE5) → 중복(RULE7) 순으로 거른 뒤 최신순 정렬, 피드별 상한, 카테고리 상한(RULE8)을 적용해
    `data.json`을 쓴다.
 3. 워크플로가 `index.html` + `data.json` + `.nojekyll`을 새 저장소의 커밋 1개로 만들어 `gh-pages`에 force push한다(RULE2).
    이 배포 단계는 `master`에서 돈 실행만 하고(`if: github.ref == 'refs/heads/master'`), 앞 단계가 실패하면 돌지 않는다(RULE16).
@@ -72,8 +72,9 @@ UTC로, DEFECT1)와 전체 건수. 본문은 카테고리마다 열 하나로, �
 | `max_items_per_category` | 카테고리당 최대 노출 수(RULE8) | 0보다 큰 정수 | 40 |
 | `max_items_per_feed` | 한 카테고리 안에서 피드(출처 이름) 하나가 차지할 수 있는 최대 건수. 카테고리 상한보다 먼저 건다(RULE8) | 0보다 큰 정수 | 8 |
 | `feed_timeout_seconds` | 피드 요청 타임아웃(초). 연결, TLS 핸드셰이크, 소켓 읽기 한 번마다 걸리고(응답 전체 시간·DNS 조회는 아님), 넘으면 그 피드만 실패(RULE4) | 0보다 큰 정수 | 30 |
+| `exclude_tags` | 협찬·광고 표시. 항목의 태그(RSS `<category>`, Atom `category`의 `term`)나 작성자가 이 값 하나와 같으면(값 전체, 대소문자 무시) 모든 카테고리에서 버린다(RULE18). 요약에만 표시가 있는 글은 카테고리 `exclude_keywords`로 거른다 | 비어 있지 않은 문자열의 목록 | 빈 목록 |
 | `categories` | 카테고리 목록. 비어 있으면 전체 0건이라 배포하지 않는다(RULE16) | 목록 | 필수 |
-| `categories[].key` / `label` | 내부 식별자 / 화면 표시명 | 비어 있지 않은 문자열. `key`는 카테고리끼리 달라야 한다 | 필수 |
+| `categories[].key` / `label` | 내부 식별자 / 화면 표시명 | 비어 있지 않은 문자열. `key`는 카테고리끼리 달라야 하고 `all`(대시보드의 "전체" 보기 값)은 안 된다 | 필수 |
 | `categories[].include_keywords` / `exclude_keywords` | 키워드 필터(RULE5) | 비어 있지 않은 문자열의 목록(문자열 하나는 안 된다) | 빈 목록 |
 | `categories[].feeds[]` | `{ "name", "url", "tz" }`. 카테고리마다 주제 피드를 넣고, 주제가 섞인 피드는 키워드로 거른다 | 목록(비어도 된다) | 필수 |
 | `categories[].feeds[].name` / `url` | 화면의 출처 이름이자 피드별 상한을 세는 단위(RULE8, 같은 이름이면 상한을 같이 센다) / 피드 주소 | 비어 있지 않은 문자열 / 앞뒤 공백 없이 `http://`·`https://`로 시작하고 호스트가 있는 URL | 필수 |
@@ -85,7 +86,7 @@ UTC로, DEFECT1)와 전체 건수. 본문은 카테고리마다 열 하나로, �
 
 `data.json` 형식(수집기 → 대시보드 경계): `generated_at`(UTC ISO 8601), `categories[]` = `{ key, label, count, items[] }`,
 `items[]` = `{ title, link, source, published }`(`link`는 `http`/`https` 절대 URL 또는 빈 문자열(RULE11), `published`는 UTC ISO 8601
-또는 `null`). 요약은 필터에만 쓰고 내보내지 않는다. 대시보드는 `link`가 `http://`·`https://`로 시작할 때만 제목을 링크로 그린다.
+또는 `null`). 요약과 태그·작성자는 필터에만 쓰고 내보내지 않는다. 대시보드는 `link`가 `http://`·`https://`로 시작할 때만 제목을 링크로 그린다.
 
 외부 경계: 피드 사이트(HTTP, 실패는 피드 단위로 격리), GitHub Actions(예약 실행, `GITHUB_TOKEN`으로 `gh-pages` push),
 GitHub Pages(정적 서빙). 대시보드는 `data.json` 말고 외부에 요청하지 않는다(RULE10).
@@ -95,7 +96,7 @@ GitHub Pages(정적 서빙). 대시보드는 `data.json` 말고 외부에 요청
 | 오류 | 처리 | 보이는 곳 |
 |---|---|---|
 | `feeds.json` 읽기·파싱 실패(파일 없음, JSON 문법 오류, UTF-8이 아님, 한 객체 안에 같은 키가 두 번) | `[ERROR] feeds.json 로드 실패: <원인>` 후 종료 코드 1 → 워크플로 실패, 배포 단계를 건너뛰어 직전 배포본이 남는다. CI가 같은 검사(`aggregate.py --check`)를 미리 돌린다 | CI 실패, Actions run 실패 |
-| `feeds.json` 형식 오류(RULE17): 필수 키 누락(`categories`, 카테고리 `key`·`label`·`feeds`, 피드 `name`·`url`), 표에 없는 키(오타 `include_keyword`), 목록이 아닌 `categories`·`feeds`, 목록 대신 문자열로 쓴 `include_keywords`·`exclude_keywords`(`"robot"`), 문자열이 아니거나 빈 키워드, 0보다 큰 정수가 아닌 한도(`max_age_days: "two weeks"`, `null`, 숫자로 읽히는 문자열 `"14"`, 소수, `true`, `max_age_days` 0 이하, `max_items_per_category` 0·음수, `max_items_per_feed` 0 이하, `feed_timeout_seconds` 0 이하), 빈 `key`·`label`·`name`, 카테고리 `key` 중복, `http`/`https`가 아니거나 호스트가 없는 피드 `url`(빈 `url` 포함), `±HH:MM`이 아닌 피드 `tz`(`"KST"`, `"+9"`) | 수집 전에 파일 전체를 검사해 문제마다 `[ERROR] <위치>: <문제>` 한 줄(위치 예 `categories[3](battery).feeds[1](디일렉).tz`, 번호는 0부터), 끝에 `[ERROR] feeds.json 형식 오류 N건: ...`을 남기고, 네트워크 요청 없이 종료 코드 1 → 배포 단계를 건너뛰어 직전 배포본이 남는다. 피드 하나의 `tz` 오류도 실행 전체를 멈춘다(RULE6). CI가 같은 검사를 네트워크 없이 돌려(`aggregate.py --check`) 릴리스 전에 잡는다 | CI 실패, Actions run 실패, run 로그 `[ERROR] <위치>: <문제>` |
+| `feeds.json` 형식 오류(RULE17): 필수 키 누락(`categories`, 카테고리 `key`·`label`·`feeds`, 피드 `name`·`url`), 표에 없는 키(오타 `include_keyword`), 목록이 아닌 `categories`·`feeds`, 목록 대신 문자열로 쓴 `include_keywords`·`exclude_keywords`·`exclude_tags`(`"robot"`), 문자열이 아니거나 빈 키워드·태그, 0보다 큰 정수가 아닌 한도(`max_age_days: "two weeks"`, `null`, 숫자로 읽히는 문자열 `"14"`, 소수, `true`, `max_age_days` 0 이하, `max_items_per_category` 0·음수, `max_items_per_feed` 0 이하, `feed_timeout_seconds` 0 이하), 빈 `key`·`label`·`name`, 카테고리 `key` 중복이나 `all`, `http`/`https`가 아니거나 호스트가 없는 피드 `url`(빈 `url` 포함), `±HH:MM`이 아닌 피드 `tz`(`"KST"`, `"+9"`) | 수집 전에 파일 전체를 검사해 문제마다 `[ERROR] <위치>: <문제>` 한 줄(위치 예 `categories[3](battery).feeds[1](디일렉).tz`, 번호는 0부터), 끝에 `[ERROR] feeds.json 형식 오류 N건: ...`을 남기고, 네트워크 요청 없이 종료 코드 1 → 배포 단계를 건너뛰어 직전 배포본이 남는다. 피드 하나의 `tz` 오류도 실행 전체를 멈춘다(RULE6). CI가 같은 검사를 네트워크 없이 돌려(`aggregate.py --check`) 릴리스 전에 잡는다 | CI 실패, Actions run 실패, run 로그 `[ERROR] <위치>: <문제>` |
 | 피드 하나 실패(예외, 또는 `bozo`이면서 entry 0개) | 그 피드만 건너뛰고 계속(RULE4) | run 로그 `[FAIL] <카테고리> / <피드>: <원인>` |
 | 피드가 응답하지 않음(연결·핸드셰이크·읽기 대기가 `feed_timeout_seconds`를 넘음) | 그 요청을 끊고 그 피드만 건너뛰고 계속(RULE4) | run 로그 `[FAIL] <카테고리> / <피드>: ... timed out`(응답 대기: http 피드는 `timed out`, https 피드는 `The read operation timed out`. 연결·TLS 단계에서 끊기면 `bozo: <urlopen error ... timed out>`) |
 | 수집 job이 `timeout-minutes`(15분)를 넘음(피드 타임아웃이 끊지 못하는 멈춤) | GitHub가 job을 취소한다. 배포 단계가 돌지 않아 직전 배포본이 남는다 | Actions run 취소 |

@@ -26,6 +26,7 @@ AI · 반도체 · 자동차(전기차·자율주행·내연기관·국제 규�
   "max_items_per_category": 40,  // 카테고리당 최대 노출 수
   "max_items_per_feed": 8,       // 카테고리 안에서 피드 하나의 최대 노출 수
   "feed_timeout_seconds": 30,    // 피드 요청 타임아웃(초, 0보다 큰 정수), 넘으면 그 피드만 건너뜀
+  "exclude_tags": ["sponsored"], // 피드의 태그·작성자가 이 값과 같으면 제외(협찬·광고 글), 모든 카테고리
   "categories": [
     {
       "key": "battery",          // 내부 식별자(고유)
@@ -40,7 +41,7 @@ AI · 반도체 · 자동차(전기차·자율주행·내연기관·국제 규�
 }
 ```
 
-필터·기간·중복 제거의 정확한 규칙은 [docs/RULES.md](docs/RULES.md)의 RULE5~RULE8.
+필터·기간·중복 제거의 정확한 규칙은 [docs/RULES.md](docs/RULES.md)의 RULE5~RULE8과 RULE18(태그·작성자로 거르기).
 카테고리마다 **그 주제의 피드**(전문 매체, 또는 매체의 주제별 RSS)를 넣는 것을 기본으로 하고, 여러 주제가 섞인
 피드는 `include_keywords`로 거른다(예: `배터리`의 더구루·디일렉 전체 기사). 글이 많은 피드 하나가 카테고리를 덮지
 않도록 피드별 상한 `max_items_per_feed`가 걸린다(RULE8).
