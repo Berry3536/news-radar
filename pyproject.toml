@@ -1,6 +1,6 @@
 [project]
 name = "news-radar"
-version = "1.3.0"
+version = "1.3.1"
 description = "Serverless tech news dashboard: scheduled RSS aggregation published to GitHub Pages"
 readme = "README.md"
 requires-python = ">=3.13"
