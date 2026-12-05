@@ -27,18 +27,15 @@ News Radar는 지금 GATE2를 향한다(GR1 pass, 2026-11-26). 최종 목표는 
 | | |
 |---|---|
 | 현재 게이트 | **GATE2** |
-| 현재 티켓 | GATE2-T6 |
+| 현재 티켓 | 없음 |
 | 마지막 GR | GR1 pass (2026-11-26) |
 | 최신 릴리스 | v1.3.0 (2026-12-01) |
 | 열린 결함 | 0 |
-| 다음 할 일 | GATE2-T6 → v1.3.1 → 7일 관찰 → GATE2-T5(GR2 판정안) |
+| 다음 할 일 | v1.3.1 → 7일 관찰 → GATE2-T5(GR2 판정안) |
 
 ## 현재 작업
 
-- **GATE2-T6** 예약 시각 조정 (진행 중, 2026-12-05 사용자 결정).
-  - Goal: GitHub가 정시 예약 실행을 건너뛰어 배포본이 하루 넘게 갱신되지 않는 일(2026-12-02~04 공백 29시간·25시간)을 줄인다.
-  - Acceptance: `update.yml` cron이 정시가 아닌 분에 3시간마다 돈다(`17 */3 * * *`, 하루 8회). RULE14 값과 개정 이력, `CLAUDE.md` RULE14,
-    DESIGN 구성도·알려진 한계, RUNBOOK 예약 실행, 대시보드 꼬리말이 같은 값을 말한다. CI 통과. 효과는 v1.3.1 뒤 관찰로 확인한다(GATE2-T5).
+없음
 
 ## 결함
 
@@ -216,7 +213,7 @@ GR1이 GATE2를 위해 정해야 할 것: GATE0 관찰로 남긴 RULE 공백(0�
 | GATE2-T3 | 대시보드 디자인과 제품 이름 "테크 노트": 공유 PPT의 디자인 언어로 `index.html`을 바꾸고 외부 글꼴을 뺀다(RULE10·RULE11 유지). README·DESIGN의 이름과 화면 설명, QA2 갱신. 칩 건수도 escape한다(GATE0에서 기각한 항목이 함께 막힘). 로컬 미리보기는 2026-11-26 사용자 확인 | DEFECT8 | — | done |
 | GATE2-T4 | 협찬·공급사 글 거르기: 피드가 태그나 작성자로만 표시하는 협찬·백서·웨비나·자사 판촉 글(IEEE Spectrum `Type-sponsored`·`Type-whitepaper`·`Type-webinar`, MIT Technology Review `sponsored`, The Robot Report `Sponsored Content`, Energy-Storage.news `webinar`, 작성자 `TechCrunch Events`)을 `feeds.json` 최상위 `exclude_tags`로 거른다. 키워드 필터(RULE5)는 제목·요약만 봐서 못 거른다. 새 RULE18, RULE17 키 목록, 테스트. 같은 형식 검사에서 카테고리 `key` `all`을 거부한다 | DEFECT9 | — | done (RULE18. verifier 2026-11-30 PASS with notes: 작성자 여럿·email 형태, 테스트 3개 → 수정; 2026-12-01 재검토 PASS with notes: CLAUDE.md RULE3 문장 → 수정) |
 | GATE2-T5 | GR2 판정안: v1.3.0·v1.3.1 QA 증거와 v1.3.1 뒤 7일 관찰(배포 간격, 예약 실행 수)로 종료 기준 확인. 검토 증거는 이미 있다: GR2 누적 검토(2026-12-05, verifier correctness, 범위 `d5f8a54..1054597`: PASS with notes, 지적 Low 2건은 문서로 GATE2-T6에서 정리, 의미 있는 변이 23개 모두 테스트가 잡음)와 T6 검토(2026-12-05, PASS with notes, Low 2건 → 수정). GR2 행 "다음 게이트를 위한 결정"에 GATE3 종료 기준과 티켓 | — | T6 | open |
-| GATE2-T6 | 예약 시각을 정시에서 옮기고 횟수를 늘린다: `update.yml` cron `0 0,6,12,18 * * *` → `17 */3 * * *`(하루 8회). GitHub 문서는 정시를 고부하 시간으로 들고, 부하가 크면 대기 중인 job이 버려질 수 있으며 정시가 아닌 분으로 잡으라고 한다. RULE14 값 개정, DESIGN·RUNBOOK·대시보드 꼬리말 문구, RUNBOOK 릴리스 이력 v1.3.0 `published`. GR2 누적 검토 Low 2건도 문서로 정리한다(DESIGN에 `exclude_tags` `webinars`의 출처 Energy-Storage.news, 알려진 한계에 전체 0건 안내가 칩 클릭에 사라지는 것) | — (2026-12-05 사용자 결정, 위 문단) | — | in progress |
+| GATE2-T6 | 예약 시각을 정시에서 옮기고 횟수를 늘린다: `update.yml` cron `0 0,6,12,18 * * *` → `17 */3 * * *`(하루 8회). GitHub 문서는 정시를 고부하 시간으로 들고, 부하가 크면 대기 중인 job이 버려질 수 있으며 정시가 아닌 분으로 잡으라고 한다. RULE14 값 개정, DESIGN·RUNBOOK·대시보드 꼬리말 문구, RUNBOOK 릴리스 이력 v1.3.0 `published`. GR2 누적 검토 Low 2건도 문서로 정리한다(DESIGN에 `exclude_tags` `webinars`의 출처 Energy-Storage.news, 알려진 한계에 전체 0건 안내가 칩 클릭에 사라지는 것) | — (2026-12-05 사용자 결정, 위 문단) | — | done (RULE14 개정. verifier 2026-12-05 PASS with notes: GATE3 문장·DESIGN 시제 → 수정) |
 
 GATE2 밖(새 범위 결정이 필요한 것, 결함이 아님): 정시 수집(RULE14), RSS/Atom 없는 소스의 스크래핑(RULE13),
 서버·DB·과거 수집 이력 보관(RULE15), 알림·계정 같은 새 기능.
