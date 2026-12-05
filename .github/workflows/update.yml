@@ -2,9 +2,9 @@ name: Aggregate tech news
 
 on:
   schedule:
-    # 매일 00, 06, 12, 18시(UTC). 단, GitHub의 scheduled cron은
-    # 정시를 보장하지 않으며 지연/스킵될 수 있다(RULE14, docs/RULES.md).
-    - cron: "0 0,6,12,18 * * *"
+    # 3시간마다 17분(UTC 00:17, 03:17, ... 21:17, 하루 8회). GitHub는 정시를 고부하 시간으로 들고 그때 대기 중인
+    # 예약 job을 버릴 수 있다고 해서 정시를 피한다. 그래도 시각은 보장되지 않고 지연·누락될 수 있다(RULE14, docs/RULES.md).
+    - cron: "17 */3 * * *"
   workflow_dispatch: {}
 
 permissions:
