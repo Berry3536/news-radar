@@ -1,6 +1,6 @@
 # 로드맵
 
-News Radar는 지금 최종 목표 GATE2를 향한다(GR1 pass, 2026-11-26). 게이트는 제품의 **검증 가능한 상태**이지 티켓 묶음이 아니다.
+News Radar는 지금 GATE2를 향한다(GR1 pass, 2026-11-26). 최종 목표는 GATE3다(2026-12-05 사용자 결정). 게이트는 제품의 **검증 가능한 상태**이지 티켓 묶음이 아니다.
 진행 상태는 이 파일에만 쓴다. 설계는 [DESIGN.md](DESIGN.md), 규칙은 [RULES.md](RULES.md), 절차는 [RUNBOOK.md](RUNBOOK.md).
 
 ## 읽는 법
@@ -31,7 +31,7 @@ News Radar는 지금 최종 목표 GATE2를 향한다(GR1 pass, 2026-11-26). 게
 | 마지막 GR | GR1 pass (2026-11-26) |
 | 최신 릴리스 | v1.3.0 (2026-12-01) |
 | 열린 결함 | 0 |
-| 다음 할 일 | v1.3.0 QA(QA1~QA4)와 GR2 판정안 |
+| 다음 할 일 | v1.3.1 → 7일 관찰 → GATE2-T5(GR2 판정안) |
 
 ## 현재 작업
 
@@ -183,7 +183,7 @@ v1.1.0은 T1·T2·T3·T7(중복 키·시각 해석 규칙). (GATE1 신설은 202
 GR1이 GATE2를 위해 정해야 할 것: GATE0 관찰로 남긴 RULE 공백(0건 피드 표시, `feeds.json` 형식 검사, 미래 날짜,
 키워드 부분 일치·요약 태그) 가운데 GATE2 전에 규칙으로 정할 것이 있는지.
 
-## GATE2 — 최종 목표 상태
+## GATE2 — 공신력 있는 피드를 사람 손 없이 날마다 보여 준다
 
 진입: GR1 pass. 아래가 성립하면 도달:
 
@@ -195,13 +195,16 @@ GR1이 GATE2를 위해 정해야 할 것: GATE0 관찰로 남긴 RULE 공백(0�
 - 죽은 피드 하나가 수집 전체를 막지 않는다(RULE4).
 - 의존성 갱신이 Dependabot 자동 머지로 유지된다.
 - `feeds.json` 형식 오류는 수집 전에 `[ERROR]`로 멈추고 배포하지 않는다(RULE17, GATE2-T1).
-- 모든 피드가 [DESIGN.md](DESIGN.md)에 적은 선정 기준을 충족하고, 피드마다 운영 주체와 남긴 이유가 적혀 있다(GATE2-T2).
+- 모든 피드가 [DESIGN.md](DESIGN.md)에 적은 선정 기준을 충족하거나 사용자 승인 예외로 DESIGN에 기록돼 있고, 피드마다 운영 주체와
+  남긴 이유가 적혀 있다(GATE2-T2. 예외 문구는 2026-12-05 사용자 결정, ESS News).
 - 배포본 대시보드가 제품 이름 "테크 노트"와 새 디자인이고, 페이지가 `data.json` 말고 외부 요청을 하지 않는다(GATE2-T3).
 - 열린 결함 0.
 
-목표 릴리스: v1.3.0(T1~T4). 작업 순서: T1·T3(병렬) → T4 → T2. T2는 T1의 형식 검사를 거친 `feeds.json`으로, T4의
-`exclude_tags`를 써서 낸다. (T1~T3 추가는 2026-11-26 사용자 결정, GR1 행 참조. T4 추가는 2026-11-30 사용자 결정: T2 검토에서 남긴
-피드에도 태그로만 표시된 협찬 글이 확인됨.)
+목표 릴리스: v1.3.0(T1~T4), v1.3.1(T6). 작업 순서: T1·T3(병렬) → T4 → T2(여기까지 v1.3.0) → T6 → 7일 관찰 → T5. T2는 T1의
+형식 검사를 거친 `feeds.json`으로, T4의 `exclude_tags`를 써서 낸다. (T1~T3 추가는 2026-11-26 사용자 결정, GR1 행 참조. T4 추가는
+2026-11-30 사용자 결정: T2 검토에서 남긴 피드에도 태그로만 표시된 협찬 글이 확인됨. T5·T6 추가는 2026-12-05 사용자 결정: v1.3.0 뒤
+예약 실행이 하루 1~2회로 줄어 배포본 갱신 간격이 29시간(12-02 01:09 → 12-03 06:11 UTC)과 25시간(→ 12-04 07:29)으로 "하루 안에"를
+두 번 넘었다. 실패한 실행은 없고 예약 실행 자체가 생기지 않았다.)
 
 | 티켓 | 작업 | 닫는 결함 | 선행 | 상태 |
 |---|---|---|---|---|
@@ -209,16 +212,24 @@ GR1이 GATE2를 위해 정해야 할 것: GATE0 관찰로 남긴 RULE 공백(0�
 | GATE2-T2 | 피드 신뢰도 재선정: 선정 기준(공식 기관·학회, 편집 책임이 분명한 언론·전문지; 개인 블로그·보도자료 재배포·출처 없는 "단독" 위주 매체 제외)을 DESIGN에 적고, 27개 피드 대조와 분야별 대체 후보 실수집(RSS/Atom만, RULE13). 후보 목록은 사용자가 확정 | — (2026-11-26 사용자 결정) | T1, T4 | done (2026-11-30 사용자 확정: 정책 미공개 대표 매체는 B로 인정, EE Times·더구루 제외, TechCrunch·Tom's Hardware 유지, 남긴 피드의 협찬 글은 `exclude_tags`·`exclude_keywords`로 거름(T4). 2026-12-01 사용자 결정: The Robot Report의 태그 없는 자사 행사 판촉과 ESS News는 사용자 승인 예외. 뺀 곳 The Decoder·인공지능신문·테크월드·EE Times·모터그래프·CleanTechnica·더구루·Robohub, 더한 곳 IEEE Spectrum(AI·반도체)·Ars Technica·WIRED·WardsAuto·디지털투데이·Canary Media·Science Robotics, 분류 피드로 바꾼 곳 AI타임스·Semiconductor Engineering·ESS News·로봇신문. 피드 27개 그대로. 2026-11-30 원문 시뮬레이션 AI 40·반도체 25·자동차 40·배터리 31·로봇 29건, 거른 항목 오탐 0. verifier 3회: 11-30 FAIL 6건·FAIL(범위) → 수정, 12-01 PASS with notes(Low 2건 → 수정). QA3는 v1.3.0) |
 | GATE2-T3 | 대시보드 디자인과 제품 이름 "테크 노트": 공유 PPT의 디자인 언어로 `index.html`을 바꾸고 외부 글꼴을 뺀다(RULE10·RULE11 유지). README·DESIGN의 이름과 화면 설명, QA2 갱신. 칩 건수도 escape한다(GATE0에서 기각한 항목이 함께 막힘). 로컬 미리보기는 2026-11-26 사용자 확인 | DEFECT8 | — | done |
 | GATE2-T4 | 협찬·공급사 글 거르기: 피드가 태그나 작성자로만 표시하는 협찬·백서·웨비나·자사 판촉 글(IEEE Spectrum `Type-sponsored`·`Type-whitepaper`·`Type-webinar`, MIT Technology Review `sponsored`, The Robot Report `Sponsored Content`, Energy-Storage.news `webinar`, 작성자 `TechCrunch Events`)을 `feeds.json` 최상위 `exclude_tags`로 거른다. 키워드 필터(RULE5)는 제목·요약만 봐서 못 거른다. 새 RULE18, RULE17 키 목록, 테스트. 같은 형식 검사에서 카테고리 `key` `all`을 거부한다 | DEFECT9 | — | done (RULE18. verifier 2026-11-30 PASS with notes: 작성자 여럿·email 형태, 테스트 3개 → 수정; 2026-12-01 재검토 PASS with notes: CLAUDE.md RULE3 문장 → 수정) |
+| GATE2-T5 | GR2 판정안: v1.3.0·v1.3.1 QA 증거와 v1.3.1 뒤 7일 관찰(배포 간격, 예약 실행 수)로 종료 기준 확인. 검토 증거는 이미 있다: GR2 누적 검토(2026-12-05, verifier correctness, 범위 `d5f8a54..1054597`: PASS with notes, 지적 Low 2건은 문서로 GATE2-T6에서 정리, 의미 있는 변이 23개 모두 테스트가 잡음)와 T6 검토(2026-12-05, PASS with notes, Low 2건 → 수정). GR2 행 "다음 게이트를 위한 결정"에 GATE3 종료 기준과 티켓 | — | T6 | open |
+| GATE2-T6 | 예약 시각을 정시에서 옮기고 횟수를 늘린다: `update.yml` cron `0 0,6,12,18 * * *` → `17 */3 * * *`(하루 8회). GitHub 문서는 정시를 고부하 시간으로 들고, 부하가 크면 대기 중인 job이 버려질 수 있으며 정시가 아닌 분으로 잡으라고 한다. RULE14 값 개정, DESIGN·RUNBOOK·대시보드 꼬리말 문구, RUNBOOK 릴리스 이력 v1.3.0 `published`. GR2 누적 검토 Low 2건도 문서로 정리한다(DESIGN에 `exclude_tags` `webinars`의 출처 Energy-Storage.news, 알려진 한계에 전체 0건 안내가 칩 클릭에 사라지는 것) | — (2026-12-05 사용자 결정, 위 문단) | — | done (RULE14 개정. verifier 2026-12-05 PASS with notes: GATE3 문장·DESIGN 시제 → 수정) |
 
 GATE2 밖(새 범위 결정이 필요한 것, 결함이 아님): 정시 수집(RULE14), RSS/Atom 없는 소스의 스크래핑(RULE13),
 서버·DB·과거 수집 이력 보관(RULE15), 알림·계정 같은 새 기능.
+
+## GATE3 — 최종 목표 상태: 죽은 피드가 드러난다
+
+진입: GR2 pass. 정상 응답이지만 entry가 0개이거나 여러 날 기사가 남지 않는 피드를 구별해 드러낸다(GATE0 관찰 "0건 피드"를
+규칙으로). 드러나는 경로(로그 경고는 성공한 실행에서 아무도 보지 않으므로 대시보드 표시나 실패 알림 같은 것), 종료 기준과 티켓은
+GR2에서 정한다(2026-12-05 사용자 결정, GR1 행 참조).
 
 ## GR 기록
 
 | GR | 날짜 | 판정 | 증거 | 다음 게이트를 위한 결정 |
 |---|---|---|---|---|
 | GR0 | 2026-11-10 | pass with notes (2026-11-10 사용자가 닫음) | 결함 리뷰(2026-11-10, 범위 `c8f2902..4b92135` 전체와 RULE1~RULE15, verifier 1 correctness: VERDICT FAIL, 지적 9건 중 4건이 DEFECT2~DEFECT5와 같음; 오프라인 실험 7건; 결과 DEFECT2~DEFECT6 등록, 기각 8건, RULE 공백 5건); 이 진단; v1.0.1(2026-11-03); pytest 16 passed(CI run 41605796586, master `5731e98`); `update.yml` 613회 전부 성공(2026-06-01~11-10), 최근 run 42733691513(피드 15개 `[OK]`, 117건) → pages run 42733735769 | 결정(2026-11-04, 사용자): DEFECT1은 GATE1에서 닫는다(GATE1-T1), 최종 목표는 GATE2. 결정(2026-11-10, 사용자): DEFECT2~DEFECT6도 GATE1에 두고 목표 릴리스를 v1.1.0으로 한다(GATE1-T2~T5, T7); 전체 0건이면 배포하지 않는다(GATE1-T6, 새 RULE); 문서·테스트 정리는 GATE1 티켓 하나(GATE1-T8); 0건 피드 표시·`feeds.json` 형식 검사·미래 날짜·키워드 부분 일치와 요약 태그는 관찰로 둔다. 남은 질문: 없음. GR0 닫힘(2026-11-10, 사용자). 결정(2026-11-24, 사용자): DEFECT2·DEFECT3이 배포본에 매 실행 나타나므로 T1·T2·T3·T7을 중간 릴리스 v1.1.0으로 먼저 내고, GATE1 목표 릴리스를 v1.2.0으로 바꾼다; GATE1-T4 값은 피드 타임아웃 30초·job 15분; 카테고리를 AI·반도체·자동차·배터리·로봇 5개로 바꾸고(GATE1-T10) 피드별 상한을 둔다(GATE1-T9), 새 게이트를 만들지 않고 GATE1에 넣는다 |
-| GR1 | 2026-11-26 | pass (2026-11-26 사용자가 닫음) | 종료 기준 10개 모두 충족(GATE1 종료 기준의 v1.2.0 확인 줄). GR1 검토(2026-11-25, verifier correctness, 범위 `4b92135..3efaf34`: PASS with notes, Low 6건 → GATE1-T11, DEFECT7 등록·수정); T11 재검토(2026-11-26, verifier correctness, 범위 `3efaf34..4ca8515`: PASS with notes, Med 2건은 테스트 공백 → GATE1-T12, 변이 테스트로 확인); v1.2.0(2026-11-26, 태그 = master `d49d143`, CI run 45811577014 pytest 103 passed); QA1 run 45811738873(피드 27개 `[OK]`, `[FAIL]` 0, 192건, 배포 단계 실행) → gh-pages `e34093c` → pages run 45811810172; QA2(KST Node: "last sync" = `generated_at` 11:34 UTC, 칩 5개, 검색 192 → 5건), QA3(새 피드 entry 10~300), QA4(출처별 ≤ 8, 카테고리 ≤ 40); 열린 결함 0(DEFECT1~DEFECT7 fixed) | 결정(2026-11-26, 사용자): `update.yml` `timeout-minutes` 15 유지(RULE4 근거에 기록). 결정(2026-11-26, 사용자): GATE0 관찰 RULE 공백 4건 가운데 `feeds.json` 형식 검사만 GATE2에서 규칙으로 정한다(GATE2 조건 "피드 변경은 `feeds.json` 수정만으로 끝난다"를 안전하게 하려면 잘못된 값이 경고 없이 배포되지 않아야 한다. 지금 CI는 JSON 파싱만 본다). 0건 피드 표시·미래 날짜·키워드 부분 일치와 요약 태그는 관찰로 둔다(v1.2.0 배포 실행에서 0 entries 피드 0, 미래 시각 0, include 필터는 battery 하나). GATE2에 대시보드 디자인 개편(제품 이름 포함)과 분야별 신뢰도 기준의 피드 재선정을 넣는다. GR1 닫힘(2026-11-26, 사용자) |
+| GR1 | 2026-11-26 | pass (2026-11-26 사용자가 닫음) | 종료 기준 10개 모두 충족(GATE1 종료 기준의 v1.2.0 확인 줄). GR1 검토(2026-11-25, verifier correctness, 범위 `4b92135..3efaf34`: PASS with notes, Low 6건 → GATE1-T11, DEFECT7 등록·수정); T11 재검토(2026-11-26, verifier correctness, 범위 `3efaf34..4ca8515`: PASS with notes, Med 2건은 테스트 공백 → GATE1-T12, 변이 테스트로 확인); v1.2.0(2026-11-26, 태그 = master `d49d143`, CI run 45811577014 pytest 103 passed); QA1 run 45811738873(피드 27개 `[OK]`, `[FAIL]` 0, 192건, 배포 단계 실행) → gh-pages `e34093c` → pages run 45811810172; QA2(KST Node: "last sync" = `generated_at` 11:34 UTC, 칩 5개, 검색 192 → 5건), QA3(새 피드 entry 10~300), QA4(출처별 ≤ 8, 카테고리 ≤ 40); 열린 결함 0(DEFECT1~DEFECT7 fixed) | 결정(2026-11-26, 사용자): `update.yml` `timeout-minutes` 15 유지(RULE4 근거에 기록). 결정(2026-11-26, 사용자): GATE0 관찰 RULE 공백 4건 가운데 `feeds.json` 형식 검사만 GATE2에서 규칙으로 정한다(GATE2 조건 "피드 변경은 `feeds.json` 수정만으로 끝난다"를 안전하게 하려면 잘못된 값이 경고 없이 배포되지 않아야 한다. 지금 CI는 JSON 파싱만 본다). 0건 피드 표시·미래 날짜·키워드 부분 일치와 요약 태그는 관찰로 둔다(v1.2.0 배포 실행에서 0 entries 피드 0, 미래 시각 0, include 필터는 battery 하나). GATE2에 대시보드 디자인 개편(제품 이름 포함)과 분야별 신뢰도 기준의 피드 재선정을 넣는다. GR1 닫힘(2026-11-26, 사용자). 결정(2026-12-05, 사용자): v1.3.0 뒤 배포 간격이 하루를 두 번 넘어 GR2 판정 전에 예약 시각 조정(GATE2-T6, v1.3.1)과 7일 관찰을 넣는다; GATE2 종료 기준 "선정 기준 충족"을 "충족하거나 사용자 승인 예외로 기록"으로 고친다(ESS News); GATE2 뒤에 GATE3(죽은 피드 감지)를 최종 게이트로 둔다 |
 
 ## 옛 ID 대응표
 

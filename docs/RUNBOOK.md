@@ -46,8 +46,9 @@ feature 브랜치 → develop → 릴리스.
 4. `Actions → Aggregate tech news → Run workflow`로 첫 수집을 돌린다. 끝나면 Pages URL
    `https://<사용자명>.github.io/<레포명>/`에 대시보드가 보인다.
 
-**예약 실행**: `update.yml` cron `0 0,6,12,18 * * *`(KST 09·15·21·03시). 기본 브랜치 `master`의 파일로 돈다.
-실제로는 수 시간 늦게 시작하고 하루 2~4회 실행된다(RULE14). 실행이 겹치면 `concurrency: aggregate`로 줄을 선다.
+**예약 실행**: `update.yml` cron `17 */3 * * *`(UTC 00:17부터 3시간마다, KST 09:17·12:17·…·06:17, 하루 8회). 기본 브랜치 `master`의 파일로 돈다.
+실제로는 늦게 시작하거나 건너뛰는 실행이 있다(RULE14). 실행이 겹치면 `concurrency: aggregate`로 줄을 선다.
+배포본이 하루 넘게 그대로면 아래 "예약 수집이 멈췄을 때"를 보고, 급하면 수동 실행으로 갱신한다.
 
 **수동 실행**: `gh workflow run update.yml --repo Berry3536/news-radar --ref master`
 (또는 `Actions → Aggregate tech news → Run workflow`). 배포 단계(`Publish to gh-pages`)는 `master`에서 돈 실행만 한다:
@@ -122,7 +123,7 @@ gh workflow run update.yml --repo Berry3536/news-radar --ref master
 
 | 버전 | 날짜 | 상태 | 내용 |
 |---|---|---|---|
-| v1.3.0 | 2026-12-01 | draft | GATE2 목표 릴리스: 제품 이름 "테크 노트"와 새 디자인, 외부 글꼴 없음(RULE10, GATE2-T3), 검색 0건이면 안내만(DEFECT8), 피드 27개를 공신력 기준으로 재선정(GATE2-T2, DESIGN "피드 선정"), 태그·작성자로 협찬 글 거르기(RULE18, GATE2-T4), 수집 전 `feeds.json` 형식 검사와 `--check`(RULE17, GATE2-T1), 카테고리 key `all` 거부(DEFECT9) |
+| v1.3.0 | 2026-12-01 | published | GATE2 목표 릴리스: 제품 이름 "테크 노트"와 새 디자인, 외부 글꼴 없음(RULE10, GATE2-T3), 검색 0건이면 안내만(DEFECT8), 피드 27개를 공신력 기준으로 재선정(GATE2-T2, DESIGN "피드 선정"), 태그·작성자로 협찬 글 거르기(RULE18, GATE2-T4), 수집 전 `feeds.json` 형식 검사와 `--check`(RULE17, GATE2-T1), 카테고리 key `all` 거부(DEFECT9) |
 | v1.2.0 | 2026-11-26 | published | GATE1 목표 릴리스: 카테고리 AI·반도체·자동차·배터리·로봇 5개와 피드 27개(GATE1-T10), 피드별 상한 8(RULE8, GATE1-T9), 피드 타임아웃 30초·job 15분(DEFECT4), http(s) 링크만(DEFECT5), 전체 0건이면 배포하지 않음(RULE16), master 실행만 배포(GATE1-T8), 범위를 넘는 날짜는 그 항목만 날짜 미상(DEFECT7) |
 | v1.1.0 | 2026-11-24 | published | GATE1 중간 릴리스: 국내 피드 기사 누락(DEFECT2)과 발행 시각 9시간 오차(DEFECT3), "last sync" UTC 표시(DEFECT1), 공용 규약 문서 예시 정리(DEFECT6). Dependabot은 Python 패키지 월 1회. 남은 GATE1 티켓은 v1.2.0 |
 | v1.0.1 | 2026-11-03 | published | 정비 릴리스: 수집 로직 테스트 16개, Dependabot 자동 머지 워크플로, 개발 도구 갱신(setup-uv 10.3.3, ruff 0.17.3, pytest 9.2.0). 대시보드·수집 방식은 v1.0.0과 같다 |
