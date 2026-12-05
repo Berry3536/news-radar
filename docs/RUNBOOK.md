@@ -123,6 +123,7 @@ gh workflow run update.yml --repo Berry3536/news-radar --ref master
 
 | 버전 | 날짜 | 상태 | 내용 |
 |---|---|---|---|
+| v1.3.1 | 2026-12-05 | draft | 정비 릴리스: 예약 수집을 3시간마다 17분 UTC로(하루 8회, 정각 예약이 건너뛰어져 배포본이 하루 넘게 갱신되지 않던 문제, RULE14, GATE2-T6), 대시보드 꼬리말의 수집 시각 문구. 수집·필터·화면 동작은 v1.3.0과 같다 |
 | v1.3.0 | 2026-12-01 | published | GATE2 목표 릴리스: 제품 이름 "테크 노트"와 새 디자인, 외부 글꼴 없음(RULE10, GATE2-T3), 검색 0건이면 안내만(DEFECT8), 피드 27개를 공신력 기준으로 재선정(GATE2-T2, DESIGN "피드 선정"), 태그·작성자로 협찬 글 거르기(RULE18, GATE2-T4), 수집 전 `feeds.json` 형식 검사와 `--check`(RULE17, GATE2-T1), 카테고리 key `all` 거부(DEFECT9) |
 | v1.2.0 | 2026-11-26 | published | GATE1 목표 릴리스: 카테고리 AI·반도체·자동차·배터리·로봇 5개와 피드 27개(GATE1-T10), 피드별 상한 8(RULE8, GATE1-T9), 피드 타임아웃 30초·job 15분(DEFECT4), http(s) 링크만(DEFECT5), 전체 0건이면 배포하지 않음(RULE16), master 실행만 배포(GATE1-T8), 범위를 넘는 날짜는 그 항목만 날짜 미상(DEFECT7) |
 | v1.1.0 | 2026-11-24 | published | GATE1 중간 릴리스: 국내 피드 기사 누락(DEFECT2)과 발행 시각 9시간 오차(DEFECT3), "last sync" UTC 표시(DEFECT1), 공용 규약 문서 예시 정리(DEFECT6). Dependabot은 Python 패키지 월 1회. 남은 GATE1 티켓은 v1.2.0 |
