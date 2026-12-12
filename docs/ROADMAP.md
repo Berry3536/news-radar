@@ -1,6 +1,6 @@
 # 로드맵
 
-News Radar는 지금 GATE2를 향한다(GR1 pass, 2026-11-26). 최종 목표는 GATE3다(2026-12-05 사용자 결정). 게이트는 제품의 **검증 가능한 상태**이지 티켓 묶음이 아니다.
+News Radar는 지금 최종 목표인 GATE3를 향한다(GR2 pass with notes, 2026-12-12. GATE3를 최종 목표로 둔 것은 2026-12-05 사용자 결정). 게이트는 제품의 **검증 가능한 상태**이지 티켓 묶음이 아니다.
 진행 상태는 이 파일에만 쓴다. 설계는 [DESIGN.md](DESIGN.md), 규칙은 [RULES.md](RULES.md), 절차는 [RUNBOOK.md](RUNBOOK.md).
 
 ## 읽는 법
@@ -26,20 +26,16 @@ News Radar는 지금 GATE2를 향한다(GR1 pass, 2026-11-26). 최종 목표는 
 
 | | |
 |---|---|
-| 현재 게이트 | **GATE2** |
-| 현재 티켓 | GATE2-T5 (in progress) |
-| 마지막 GR | GR1 pass (2026-11-26) |
+| 현재 게이트 | **GATE3** |
+| 현재 티켓 | 없음 |
+| 마지막 GR | GR2 pass with notes (2026-12-12) |
 | 최신 릴리스 | v1.3.1 (2026-12-05) |
 | 열린 결함 | 0 |
-| 다음 할 일 | 7일 관찰 최종 집계(2026-12-12 12:23 UTC 뒤) → GR2 판정안 확정(GATE2-T5) → 사용자가 GR2를 닫음 → GATE3 |
+| 다음 할 일 | GATE3-T1(피드 상태 판정) 범위 확인 → 착수 |
 
 ## 현재 작업
 
-GATE2-T5 — GR2 판정안.
-
-- Goal: GATE2 종료 기준마다 증거 줄을 달고 GR2 판정안과 GATE3 종료 기준·티켓을 적는다.
-- Acceptance: 종료 기준 9개에 `[x]`와 확인 줄(무인 운영은 7일 관찰 최종 집계), GR2 행 `proposed: <verdict>`,
-  GATE3 절의 종료 기준과 티켓, RUNBOOK 릴리스 이력 v1.3.1 `published`. 문서만 바꾼다.
+없음
 
 ## 결함
 
@@ -203,14 +199,15 @@ GR1이 GATE2를 위해 정해야 할 것: GATE0 관찰로 남긴 RULE 공백(0�
 | GATE2-T2 | 피드 신뢰도 재선정: 선정 기준(공식 기관·학회, 편집 책임이 분명한 언론·전문지; 개인 블로그·보도자료 재배포·출처 없는 "단독" 위주 매체 제외)을 DESIGN에 적고, 27개 피드 대조와 분야별 대체 후보 실수집(RSS/Atom만, RULE13). 후보 목록은 사용자가 확정 | — (2026-11-26 사용자 결정) | T1, T4 | done (2026-11-30 사용자 확정: 정책 미공개 대표 매체는 B로 인정, EE Times·더구루 제외, TechCrunch·Tom's Hardware 유지, 남긴 피드의 협찬 글은 `exclude_tags`·`exclude_keywords`로 거름(T4). 2026-12-01 사용자 결정: The Robot Report의 태그 없는 자사 행사 판촉과 ESS News는 사용자 승인 예외. 뺀 곳 The Decoder·인공지능신문·테크월드·EE Times·모터그래프·CleanTechnica·더구루·Robohub, 더한 곳 IEEE Spectrum(AI·반도체)·Ars Technica·WIRED·WardsAuto·디지털투데이·Canary Media·Science Robotics, 분류 피드로 바꾼 곳 AI타임스·Semiconductor Engineering·ESS News·로봇신문. 피드 27개 그대로. 2026-11-30 원문 시뮬레이션 AI 40·반도체 25·자동차 40·배터리 31·로봇 29건, 거른 항목 오탐 0. verifier 3회: 11-30 FAIL 6건·FAIL(범위) → 수정, 12-01 PASS with notes(Low 2건 → 수정). QA3는 v1.3.0) |
 | GATE2-T3 | 대시보드 디자인과 제품 이름 "테크 노트": 공유 PPT의 디자인 언어로 `index.html`을 바꾸고 외부 글꼴을 뺀다(RULE10·RULE11 유지). README·DESIGN의 이름과 화면 설명, QA2 갱신. 칩 건수도 escape한다(GATE0에서 기각한 항목이 함께 막힘). 로컬 미리보기는 2026-11-26 사용자 확인 | DEFECT8 | — | done |
 | GATE2-T4 | 협찬·공급사 글 거르기: 피드가 태그나 작성자로만 표시하는 협찬·백서·웨비나·자사 판촉 글(IEEE Spectrum `Type-sponsored`·`Type-whitepaper`·`Type-webinar`, MIT Technology Review `sponsored`, The Robot Report `Sponsored Content`, Energy-Storage.news `webinar`, 작성자 `TechCrunch Events`)을 `feeds.json` 최상위 `exclude_tags`로 거른다. 키워드 필터(RULE5)는 제목·요약만 봐서 못 거른다. 새 RULE18, RULE17 키 목록, 테스트. 같은 형식 검사에서 카테고리 `key` `all`을 거부한다 | DEFECT9 | — | done (RULE18. verifier 2026-11-30 PASS with notes: 작성자 여럿·email 형태, 테스트 3개 → 수정; 2026-12-01 재검토 PASS with notes: CLAUDE.md RULE3 문장 → 수정) |
-| GATE2-T5 | GR2 판정안: v1.3.0·v1.3.1 QA 증거와 v1.3.1 뒤 7일 관찰(배포 간격, 예약 실행 수)로 종료 기준 확인. 검토 증거는 이미 있다: GR2 누적 검토(2026-12-05, verifier correctness, 범위 `d5f8a54..1054597`: PASS with notes, 지적 Low 2건은 문서로 GATE2-T6에서 정리, 의미 있는 변이 23개 모두 테스트가 잡음)와 T6 검토(2026-12-05, PASS with notes, Low 2건 → 수정). GR2 행 "다음 게이트를 위한 결정"에 GATE3 종료 기준과 티켓 | — | T6 | in progress |
+| GATE2-T5 | GR2 판정안: v1.3.0·v1.3.1 QA 증거와 v1.3.1 뒤 7일 관찰(배포 간격, 예약 실행 수)로 종료 기준 확인. 검토 증거는 이미 있다: GR2 누적 검토(2026-12-05, verifier correctness, 범위 `d5f8a54..1054597`: PASS with notes, 지적 Low 2건은 문서로 GATE2-T6에서 정리, 의미 있는 변이 23개 모두 테스트가 잡음)와 T6 검토(2026-12-05, PASS with notes, Low 2건 → 수정). GR2 행 "다음 게이트를 위한 결정"에 GATE3 종료 기준과 티켓 | — | T6 | done |
 | GATE2-T6 | 예약 시각을 정시에서 옮기고 횟수를 늘린다: `update.yml` cron `0 0,6,12,18 * * *` → `17 */3 * * *`(하루 8회). GitHub 문서는 정시를 고부하 시간으로 들고, 부하가 크면 대기 중인 job이 버려질 수 있으며 정시가 아닌 분으로 잡으라고 한다. RULE14 값 개정, DESIGN·RUNBOOK·대시보드 꼬리말 문구, RUNBOOK 릴리스 이력 v1.3.0 `published`. GR2 누적 검토 Low 2건도 문서로 정리한다(DESIGN에 `exclude_tags` `webinars`의 출처 Energy-Storage.news, 알려진 한계에 전체 0건 안내가 칩 클릭에 사라지는 것) | — (2026-12-05 사용자 결정, 위 문단) | — | done (RULE14 개정. verifier 2026-12-05 PASS with notes: GATE3 문장·DESIGN 시제 → 수정) |
 
 종료 기준 (GR2):
 
-- [ ] 무인 운영이 이어진다: 예약 수집이 사람 개입 없이 계속 성공하고, gh-pages 배포본(`data.json` `generated_at`)이
+- [x] 무인 운영이 이어진다: 예약 수집이 사람 개입 없이 계속 성공하고, gh-pages 배포본(`data.json` `generated_at`)이
   하루 안에 갱신된다. 증거: `update.yml` run 기록과 배포본 시각.
-  v1.3.1 뒤 7일 관찰(2026-12-05 12:23 ~ 12-12 12:23 UTC, 중간 집계 12-12 04:32 UTC; 최종 집계로 갱신): 예약 실행 13회 모두 성공,
+  v1.3.1 뒤 7일 관찰(2026-12-05 12:23 ~ 12-12 12:23 UTC, 집계는 GR2를 닫은 12-12 05:00 UTC까지. 마지막 배포 02:34 UTC에서 창 끝까지
+  9h49m이라 남은 시간에 간격이 24시간을 넘을 수 없다): 예약 실행 13회 모두 성공,
   실행마다 피드 27개 `[OK]`·`[FAIL]` 0·155~167건, 실행마다 pages 배포 성공. 성공한 실행 사이 최대 간격 17h19m(12-11 09:15 →
   12-12 02:34 UTC; 정각 예약이던 v1.3.0 기간 최대 29h02m). 날짜별 예약 실행 12-05 1(12:23 뒤) · 12-06 2 · 12-07 3 · 12-08 2 ·
   12-09 1 · 12-10 2 · 12-11 1 · 12-12 1. 수동 실행은 창 시작의 v1.3.1 QA1(run 47519420006) 하나뿐이고, 사람의 push는 v1.3.1
@@ -276,7 +273,7 @@ GATE2 밖(새 범위 결정이 필요한 것, 결함이 아님): 정시 수집(R
 |---|---|---|---|---|
 | GR0 | 2026-11-10 | pass with notes (2026-11-10 사용자가 닫음) | 결함 리뷰(2026-11-10, 범위 `c8f2902..4b92135` 전체와 RULE1~RULE15, verifier 1 correctness: VERDICT FAIL, 지적 9건 중 4건이 DEFECT2~DEFECT5와 같음; 오프라인 실험 7건; 결과 DEFECT2~DEFECT6 등록, 기각 8건, RULE 공백 5건); 이 진단; v1.0.1(2026-11-03); pytest 16 passed(CI run 41605796586, master `5731e98`); `update.yml` 613회 전부 성공(2026-06-01~11-10), 최근 run 42733691513(피드 15개 `[OK]`, 117건) → pages run 42733735769 | 결정(2026-11-04, 사용자): DEFECT1은 GATE1에서 닫는다(GATE1-T1), 최종 목표는 GATE2. 결정(2026-11-10, 사용자): DEFECT2~DEFECT6도 GATE1에 두고 목표 릴리스를 v1.1.0으로 한다(GATE1-T2~T5, T7); 전체 0건이면 배포하지 않는다(GATE1-T6, 새 RULE); 문서·테스트 정리는 GATE1 티켓 하나(GATE1-T8); 0건 피드 표시·`feeds.json` 형식 검사·미래 날짜·키워드 부분 일치와 요약 태그는 관찰로 둔다. 남은 질문: 없음. GR0 닫힘(2026-11-10, 사용자). 결정(2026-11-24, 사용자): DEFECT2·DEFECT3이 배포본에 매 실행 나타나므로 T1·T2·T3·T7을 중간 릴리스 v1.1.0으로 먼저 내고, GATE1 목표 릴리스를 v1.2.0으로 바꾼다; GATE1-T4 값은 피드 타임아웃 30초·job 15분; 카테고리를 AI·반도체·자동차·배터리·로봇 5개로 바꾸고(GATE1-T10) 피드별 상한을 둔다(GATE1-T9), 새 게이트를 만들지 않고 GATE1에 넣는다 |
 | GR1 | 2026-11-26 | pass (2026-11-26 사용자가 닫음) | 종료 기준 10개 모두 충족(GATE1 종료 기준의 v1.2.0 확인 줄). GR1 검토(2026-11-25, verifier correctness, 범위 `4b92135..3efaf34`: PASS with notes, Low 6건 → GATE1-T11, DEFECT7 등록·수정); T11 재검토(2026-11-26, verifier correctness, 범위 `3efaf34..4ca8515`: PASS with notes, Med 2건은 테스트 공백 → GATE1-T12, 변이 테스트로 확인); v1.2.0(2026-11-26, 태그 = master `d49d143`, CI run 45811577014 pytest 103 passed); QA1 run 45811738873(피드 27개 `[OK]`, `[FAIL]` 0, 192건, 배포 단계 실행) → gh-pages `e34093c` → pages run 45811810172; QA2(KST Node: "last sync" = `generated_at` 11:34 UTC, 칩 5개, 검색 192 → 5건), QA3(새 피드 entry 10~300), QA4(출처별 ≤ 8, 카테고리 ≤ 40); 열린 결함 0(DEFECT1~DEFECT7 fixed) | 결정(2026-11-26, 사용자): `update.yml` `timeout-minutes` 15 유지(RULE4 근거에 기록). 결정(2026-11-26, 사용자): GATE0 관찰 RULE 공백 4건 가운데 `feeds.json` 형식 검사만 GATE2에서 규칙으로 정한다(GATE2 조건 "피드 변경은 `feeds.json` 수정만으로 끝난다"를 안전하게 하려면 잘못된 값이 경고 없이 배포되지 않아야 한다. 지금 CI는 JSON 파싱만 본다). 0건 피드 표시·미래 날짜·키워드 부분 일치와 요약 태그는 관찰로 둔다(v1.2.0 배포 실행에서 0 entries 피드 0, 미래 시각 0, include 필터는 battery 하나). GATE2에 대시보드 디자인 개편(제품 이름 포함)과 분야별 신뢰도 기준의 피드 재선정을 넣는다. GR1 닫힘(2026-11-26, 사용자). 결정(2026-12-05, 사용자): v1.3.0 뒤 배포 간격이 하루를 두 번 넘어 GR2 판정 전에 예약 시각 조정(GATE2-T6, v1.3.1)과 7일 관찰을 넣는다; GATE2 종료 기준 "선정 기준 충족"을 "충족하거나 사용자 승인 예외로 기록"으로 고친다(ESS News); GATE2 뒤에 GATE3(죽은 피드 감지)를 최종 게이트로 둔다 |
-| GR2 | 2026-12-12 | proposed: pass with notes | 종료 기준 9개 충족(GATE2 종료 기준의 확인 줄; 무인 운영은 중간 집계, 관찰이 끝나면 최종 집계로 갱신). 노트 2건: 예약 실행이 하루 1~3회에 그친다(배포 간격은 24시간 미만), 지금 Dependabot 설정의 첫 자동 머지는 아직 없다. GR2 누적 검토(2026-12-05, verifier correctness, 범위 `d5f8a54..1054597`: PASS with notes, Low 2건 → GATE2-T6, 의미 있는 변이 23개 모두 테스트가 잡음); T6 검토(2026-12-05, PASS with notes, Low 2건 → 수정); v1.3.0(2026-12-01, CI run 46617721011; QA1 run 46617769114 → gh-pages `1ae303e` → pages run 46617844023, 피드 27개 `[OK]`, 164건; QA2~QA4 통과); v1.3.1(2026-12-05, 태그 = master `10444a6`, CI run 47519405297 pytest 210 passed; QA1 run 47519420006 → gh-pages `0b53484` → pages run 47519453704, 피드 27개 `[OK]`, 160건; QA2·QA4 통과, QA3 해당 없음); 7일 관찰(예약 실행 13회 모두 성공, 최대 간격 17h19m, 중간 집계); 열린 결함 0 | 결정(2026-12-12, 사용자, 세션 권장안): (a) 예약 실행이 하루 1~3회에 그쳐도 "하루 안에 갱신"은 배포 간격(24시간 미만)으로 판단하고 노트로 남긴다. 횟수를 늘리는 다른 수단(외부 트리거 등)은 넣지 않는다(RULE14 그대로). (b) Dependabot 기준은 11월 자동 머지 실적, 매일 성공하는 `dependabot-merge.yml`, 12-01 월간 실행 성공으로 충족으로 보고, 지금 설정의 첫 자동 머지는 2027-01-01 월간 실행으로 확인한다. (c) GATE3: 죽은 피드는 대시보드에 드러낸다(성공한 실행의 로그는 아무도 보지 않고, 실패 알림은 피드가 고쳐질 때까지 실행마다 실패 메일을 낸다). 판정은 실행 한 번의 결과와 피드 자신의 날짜로 하고 이력은 두지 않는다(RULE15 그대로). 대상은 배포본에 0건인 피드이고 이유를 넷으로 나눈다: 요청 실패, entry 0, `max_age_days` 안의 entry 없음, 최근 entry가 있지만 필터·상한에 모두 빠짐(예: 2026-12-12 배포본의 자동차 TechCrunch). 함께 넣을 작은 후보는 없다. 종료 기준과 티켓은 GATE3 절 |
+| GR2 | 2026-12-12 | pass with notes (2026-12-12 사용자가 닫음) | 종료 기준 9개 충족(GATE2 종료 기준의 확인 줄; 무인 운영은 관찰 창이 끝나기 7시간 23분 전인 12-12 05:00 UTC까지의 집계). 노트 2건: 예약 실행이 하루 1~3회에 그친다(배포 간격은 24시간 미만), 지금 Dependabot 설정의 첫 자동 머지는 아직 없다. GR2 누적 검토(2026-12-05, verifier correctness, 범위 `d5f8a54..1054597`: PASS with notes, Low 2건 → GATE2-T6, 의미 있는 변이 23개 모두 테스트가 잡음); T6 검토(2026-12-05, PASS with notes, Low 2건 → 수정); v1.3.0(2026-12-01, CI run 46617721011; QA1 run 46617769114 → gh-pages `1ae303e` → pages run 46617844023, 피드 27개 `[OK]`, 164건; QA2~QA4 통과); v1.3.1(2026-12-05, 태그 = master `10444a6`, CI run 47519405297 pytest 210 passed; QA1 run 47519420006 → gh-pages `0b53484` → pages run 47519453704, 피드 27개 `[OK]`, 160건; QA2·QA4 통과, QA3 해당 없음); 7일 관찰(예약 실행 13회 모두 성공, 최대 간격 17h19m, 12-12 05:00 UTC까지); 열린 결함 0 | 결정(2026-12-12, 사용자, 세션 권장안): (a) 예약 실행이 하루 1~3회에 그쳐도 "하루 안에 갱신"은 배포 간격(24시간 미만)으로 판단하고 노트로 남긴다. 횟수를 늘리는 다른 수단(외부 트리거 등)은 넣지 않는다(RULE14 그대로). (b) Dependabot 기준은 11월 자동 머지 실적, 매일 성공하는 `dependabot-merge.yml`, 12-01 월간 실행 성공으로 충족으로 보고, 지금 설정의 첫 자동 머지는 2027-01-01 월간 실행으로 확인한다. (c) GATE3: 죽은 피드는 대시보드에 드러낸다(성공한 실행의 로그는 아무도 보지 않고, 실패 알림은 피드가 고쳐질 때까지 실행마다 실패 메일을 낸다). 판정은 실행 한 번의 결과와 피드 자신의 날짜로 하고 이력은 두지 않는다(RULE15 그대로). 대상은 배포본에 0건인 피드이고 이유를 넷으로 나눈다: 요청 실패, entry 0, `max_age_days` 안의 entry 없음, 최근 entry가 있지만 필터·상한에 모두 빠짐(예: 2026-12-12 배포본의 자동차 TechCrunch). 함께 넣을 작은 후보는 없다. 종료 기준과 티켓은 GATE3 절. GR2 닫힘(2026-12-12, 사용자, 관찰 창이 끝나기 전) |
 
 ## 옛 ID 대응표
 
