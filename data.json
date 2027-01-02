@@ -1,0 +1,994 @@
+{
+  "generated_at": "2027-01-02T06:17:42.437721+00:00",
+  "categories": [
+    {
+      "key": "ai",
+      "label": "AI",
+      "count": 40,
+      "items": [
+        {
+          "title": "How to regain control of your feed if you’re sticking with social media",
+          "link": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+          "source": "TechCrunch",
+          "published": "2027-01-01T18:00:00+00:00"
+        },
+        {
+          "title": "Physical AI’s big year came with warning signs of a possible slowdown",
+          "link": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/",
+          "source": "Ars Technica",
+          "published": "2027-01-01T12:00:59+00:00"
+        },
+        {
+          "title": "AI로 모니터 펌웨어 개조...제조사가 제공하지 않은 기능까지 구현",
+          "link": "https://www.aitimes.com/news/articleView.html?idxno=219104",
+          "source": "AI타임스",
+          "published": "2027-01-01T10:42:12+00:00"
+        },
+        {
+          "title": "xAI 공동 창업자, 4명으로 60일 만에 '딥시크 대항마' 개발",
+          "link": "https://www.aitimes.com/news/articleView.html?idxno=219102",
+          "source": "AI타임스",
+          "published": "2027-01-01T09:05:28+00:00"
+        },
+        {
+          "title": "MS, GPT-6 사이버에 육박하는 보안 모델 출시...추론 비용 9분의 1",
+          "link": "https://www.aitimes.com/news/articleView.html?idxno=219087",
+          "source": "AI타임스",
+          "published": "2027-01-01T06:38:38+00:00"
+        },
+        {
+          "title": "국내 연구진, 기억·추론·행동 통합 로봇 AI 공개...학습 시간 82분의 1",
+          "link": "https://www.aitimes.com/news/articleView.html?idxno=219085",
+          "source": "AI타임스",
+          "published": "2027-01-01T02:15:00+00:00"
+        },
+        {
+          "title": "'그록 5' 베타 출시...지능 25점 상승하며 \"AI 3강\" 진입",
+          "link": "https://www.aitimes.com/news/articleView.html?idxno=219081",
+          "source": "AI타임스",
+          "published": "2026-12-31T21:53:55+00:00"
+        },
+        {
+          "title": "[신년사] 배충식 KAIST 총장 \"AI 교육 혁신, 창의성·판단력 인재 양성\"",
+          "link": "https://www.aitimes.com/news/articleView.html?idxno=219040",
+          "source": "AI타임스",
+          "published": "2026-12-31T21:00:00+00:00"
+        },
+        {
+          "title": "AI is coming up with math that even experts find strange",
+          "link": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+          "source": "TechCrunch",
+          "published": "2026-12-31T19:27:58+00:00"
+        },
+        {
+          "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+          "link": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+          "source": "TechCrunch",
+          "published": "2026-12-31T18:30:00+00:00"
+        },
+        {
+          "title": "Here’s to a Year of Innovating Interestingly",
+          "link": "https://spectrum.ieee.org/weird-times-in-tech",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-31T14:00:03+00:00"
+        },
+        {
+          "title": "WIRED’s 2026 News Quiz: From Robotic Ducks to Viral Raccoons",
+          "link": "https://www.wired.com/story/expired-tired-wired-2026-news-quiz/",
+          "source": "WIRED",
+          "published": "2026-12-31T11:00:00+00:00"
+        },
+        {
+          "title": "I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes",
+          "link": "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/",
+          "source": "WIRED",
+          "published": "2026-12-31T10:30:00+00:00"
+        },
+        {
+          "title": "GPT-6.3, 재학습 없이 다른 AI '수리'...성능 손실 78% 복구",
+          "link": "https://www.aitimes.com/news/articleView.html?idxno=219065",
+          "source": "AI타임스",
+          "published": "2026-12-31T06:51:42+00:00"
+        },
+        {
+          "title": "알리바바, '큐원 이미지 3.5' 출시...\"500번 수정해도 원본 유지\"",
+          "link": "https://www.aitimes.com/news/articleView.html?idxno=219068",
+          "source": "AI타임스",
+          "published": "2026-12-31T06:05:00+00:00"
+        },
+        {
+          "title": "How to get the AI pop-ups in your Google Docs to go away",
+          "link": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+          "source": "TechCrunch",
+          "published": "2026-12-30T15:27:00+00:00"
+        },
+        {
+          "title": "Top Tech 2027",
+          "link": "https://spectrum.ieee.org/special-reports/top-tech-2027/",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-30T13:51:35+00:00"
+        },
+        {
+          "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+          "link": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
+          "source": "WIRED",
+          "published": "2026-12-30T11:00:00+00:00"
+        },
+        {
+          "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+          "link": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+          "source": "TechCrunch",
+          "published": "2026-12-30T00:02:26+00:00"
+        },
+        {
+          "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+          "link": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+          "source": "TechCrunch",
+          "published": "2026-12-29T23:23:56+00:00"
+        },
+        {
+          "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+          "link": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+          "source": "TechCrunch",
+          "published": "2026-12-29T20:15:00+00:00"
+        },
+        {
+          "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+          "link": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+          "source": "TechCrunch",
+          "published": "2026-12-29T16:05:00+00:00"
+        },
+        {
+          "title": "The Top 5 AI Stories of 2026",
+          "link": "https://spectrum.ieee.org/top-ai-news-2026",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-29T14:00:03+00:00"
+        },
+        {
+          "title": "Get Ready for AI in Your Brain",
+          "link": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/",
+          "source": "WIRED",
+          "published": "2026-12-29T11:00:00+00:00"
+        },
+        {
+          "title": "The Worst Hacks of 2026",
+          "link": "https://www.wired.com/story/the-worst-hacks-of-2026/",
+          "source": "WIRED",
+          "published": "2026-12-29T10:00:00+00:00"
+        },
+        {
+          "title": "Brain-Like Computing Is Coming to Consumers in 2027",
+          "link": "https://spectrum.ieee.org/neuromorphic-gadgets",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-28T15:00:03+00:00"
+        },
+        {
+          "title": "2026 was the year that AI changed security forever",
+          "link": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+          "source": "Ars Technica",
+          "published": "2026-12-28T13:00:38+00:00"
+        },
+        {
+          "title": "Math Drama Is Officially the Sexiest Drama",
+          "link": "https://www.wired.com/story/expired-tired-wired-ai-has-made-math-spicy/",
+          "source": "WIRED",
+          "published": "2026-12-28T11:00:00+00:00"
+        },
+        {
+          "title": "The Most Dangerous People on the Internet in 2026",
+          "link": "https://www.wired.com/story/the-most-dangerous-people-on-the-internet-in-2026/",
+          "source": "WIRED",
+          "published": "2026-12-28T10:00:00+00:00"
+        },
+        {
+          "title": "Vibe Printing Is the Future of Manufacturing",
+          "link": "https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing/",
+          "source": "WIRED",
+          "published": "2026-12-27T11:00:00+00:00"
+        },
+        {
+          "title": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+          "link": "https://spectrum.ieee.org/analog-ai-chips",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-26T15:00:02+00:00"
+        },
+        {
+          "title": "AI is giving people an extreme case of future shock",
+          "link": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+          "source": "MIT Technology Review",
+          "published": "2026-12-24T10:00:00+00:00"
+        },
+        {
+          "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+          "link": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
+          "source": "Ars Technica",
+          "published": "2026-12-23T18:30:32+00:00"
+        },
+        {
+          "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+          "link": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+          "source": "Ars Technica",
+          "published": "2026-12-23T17:22:03+00:00"
+        },
+        {
+          "title": "See the data behind our investigation of deaths at the border",
+          "link": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/",
+          "source": "MIT Technology Review",
+          "published": "2026-12-23T17:00:00+00:00"
+        },
+        {
+          "title": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
+          "link": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
+          "source": "MIT Technology Review",
+          "published": "2026-12-23T17:00:00+00:00"
+        },
+        {
+          "title": "US AI regulations, from principles to (a lack of) actions",
+          "link": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/",
+          "source": "Ars Technica",
+          "published": "2026-12-23T16:01:07+00:00"
+        },
+        {
+          "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+          "link": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+          "source": "Ars Technica",
+          "published": "2026-12-22T17:20:26+00:00"
+        },
+        {
+          "title": "AI’s Next New Thing Could Be an Old Idea",
+          "link": "https://spectrum.ieee.org/recurrent-neural-network",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-22T14:00:01+00:00"
+        },
+        {
+          "title": "AI in science: 5 existential questions, answered",
+          "link": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+          "source": "MIT Technology Review",
+          "published": "2026-12-22T10:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "semiconductor",
+      "label": "반도체",
+      "count": 27,
+      "items": [
+        {
+          "title": "The Trillion-Dollar Dead Heat in R&D Spending",
+          "link": "https://spectrum.ieee.org/rd-spending",
+          "source": "IEEE Spectrum",
+          "published": "2027-01-01T14:00:02+00:00"
+        },
+        {
+          "title": "PC D램 가격 상승세 멈춰...범용 낸드 가격은 두 달 연속 하락",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67648",
+          "source": "디일렉",
+          "published": "2027-01-01T06:44:19+00:00"
+        },
+        {
+          "title": "최태원 SK 회장, 메모리 경쟁력 기반 AI 사업 확장 주문",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67651",
+          "source": "디일렉",
+          "published": "2027-01-01T06:39:13+00:00"
+        },
+        {
+          "title": "High-NA EUV unlocks curved chip interconnects that improve chip frequencies",
+          "link": "https://www.tomshardware.com/tech-industry/semiconductors/high-na-euv-unlocks-curved-chip-interconnects-that-improve-chip-frequencies-early-imec-design-study-demonstrates-2-5-percent-frequency-gain-on-1nm-class-process",
+          "source": "Tom's Hardware",
+          "published": "2026-12-31T17:00:00+00:00"
+        },
+        {
+          "title": "Silver smuggling seizures surge 7X in Hong Kong",
+          "link": "https://www.tomshardware.com/tech-industry/semiconductors/silver-smuggling-seizures-surge-7x-in-hong-kong-semiconductor-and-electronics-industries-drive-demand-for-precious-metal",
+          "source": "Tom's Hardware",
+          "published": "2026-12-31T12:40:00+00:00"
+        },
+        {
+          "title": "SK하이닉스, ASML서 9.3조원 규모 DUV 노광장비 도입",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67630",
+          "source": "디일렉",
+          "published": "2026-12-31T00:14:13+00:00"
+        },
+        {
+          "title": "11 Engineering Milestones to Expect in 2027",
+          "link": "https://spectrum.ieee.org/engineering-milestones-in-2027",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-30T15:00:03+00:00"
+        },
+        {
+          "title": "What This Year’s Special Reports Say About Where Chips Are Headed",
+          "link": "https://semiengineering.com/what-2026s-special-reports-say-about-where-chips-are-headed/",
+          "source": "Semiconductor Engineering",
+          "published": "2026-12-30T08:01:20+00:00"
+        },
+        {
+          "title": "큐알티, 고려대와 반도체 신뢰성 인재 양성",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67601",
+          "source": "디일렉",
+          "published": "2026-12-30T01:27:51+00:00"
+        },
+        {
+          "title": "망고부스트 \"내년 매출 목표 1000억원\"",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67598",
+          "source": "디일렉",
+          "published": "2026-12-30T01:27:11+00:00"
+        },
+        {
+          "title": "최태원 회장 \"수출 성과, 기술과 인재에 재투자\"",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67583",
+          "source": "디일렉",
+          "published": "2026-12-29T18:18:58+00:00"
+        },
+        {
+          "title": "SFA반도체, 834억원 투입해 생산능력 확대",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67565",
+          "source": "디일렉",
+          "published": "2026-12-29T08:05:57+00:00"
+        },
+        {
+          "title": "Semiconductor Engineering’s Top Tech Videos",
+          "link": "https://semiengineering.com/top-chip-industry-tech-videos-in-2026/",
+          "source": "Semiconductor Engineering",
+          "published": "2026-12-29T08:01:00+00:00"
+        },
+        {
+          "title": "Huawei's patent suggests a sanctions-swerving path to 1.4nm-class chip interconnects without EUV",
+          "link": "https://www.tomshardware.com/tech-industry/semiconductors/huaweis-patent-suggests-a-sanctions-swerving-path-to-1-4nm-class-chip-interconnects-without-euv-even-dry-duv-scanners-could-theoretically-do-the-job-though-overlay-limits-and-yields-loom-large",
+          "source": "Tom's Hardware",
+          "published": "2026-12-28T14:30:00+00:00"
+        },
+        {
+          "title": "The Top 5 Semiconductor Stories of 2026",
+          "link": "https://spectrum.ieee.org/top-semiconductor-news-2026",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-28T14:00:02+00:00"
+        },
+        {
+          "title": "Nvidia’s AI chips now use more EUV capacity for memory than for GPU dies, by one estimate",
+          "link": "https://www.tomshardware.com/tech-industry/semiconductors/nvidia-ai-chips-set-to-account-for-up-to-9-percent-of-all-total-euv-capacity-by-q2-2027-with-more-than-half-dedicated-to-memory-production-report-claims-hbm-production-comes-into-focus-as-ai-demand-continues-to-swell",
+          "source": "Tom's Hardware",
+          "published": "2026-12-28T13:50:00+00:00"
+        },
+        {
+          "title": "우노실리콘, 스케일업 팁스 선정…산업용 센서 MCU 시장 진출",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67471",
+          "source": "디일렉",
+          "published": "2026-12-28T08:06:22+00:00"
+        },
+        {
+          "title": "Trump warns new chip export bands could spur China to invade Taiwan, trigger World War III",
+          "link": "https://www.tomshardware.com/tech-industry/semiconductors/trump-warns-new-chip-export-restrictions-could-spur-china-to-invade-taiwan-trigger-world-war-iii-says-taiwan-is-china-demands-emergency-meeting-with-congress",
+          "source": "Tom's Hardware",
+          "published": "2026-12-27T23:20:28+00:00"
+        },
+        {
+          "title": "Chinese MiniMax AI model designed a 55nm AI accelerator with China-made chip software",
+          "link": "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas",
+          "source": "Tom's Hardware",
+          "published": "2026-12-27T12:40:00+00:00"
+        },
+        {
+          "title": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+          "link": "https://spectrum.ieee.org/analog-ai-chips",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-26T15:00:02+00:00"
+        },
+        {
+          "title": "China threatens shutdowns and 10x fines for rare earth quota violators as it girds for retaliation against US chip curbs",
+          "link": "https://www.tomshardware.com/tech-industry/semiconductors/china-threatens-shutdowns-and-10x-fines-for-rare-earth-quota-violators-as-it-girds-for-retaliation-against-us-chip-curbs-miit-standardizes-penalties-nationwide-to-curb-off-channel-supply",
+          "source": "Tom's Hardware",
+          "published": "2026-12-26T13:30:00+00:00"
+        },
+        {
+          "title": "AI tech companies now seek up to 7-year long-term memory supply agreements, report says",
+          "link": "https://www.tomshardware.com/tech-industry/semiconductors/ai-tech-companies-now-seek-up-to-7-year-long-term-memory-supply-agreements-report-says-customers-from-mobile-automotive-industries-also-locking-down-multi-year-contracts-to-secure-memory-chips",
+          "source": "Tom's Hardware",
+          "published": "2026-12-24T21:00:00+00:00"
+        },
+        {
+          "title": "2026 In Review: Faster Design, Harder To Trust",
+          "link": "https://semiengineering.com/2026-in-review-faster-design-harder-to-trust/",
+          "source": "Semiconductor Engineering",
+          "published": "2026-12-22T08:05:24+00:00"
+        },
+        {
+          "title": "Can AI Capture Chip Design Expertise?",
+          "link": "https://semiengineering.com/can-ai-capture-chip-design-expertise/",
+          "source": "Semiconductor Engineering",
+          "published": "2026-12-22T08:03:10+00:00"
+        },
+        {
+          "title": "The Top 6 Tech Policy Stories of 2026",
+          "link": "https://spectrum.ieee.org/top-tech-policy-news-2026",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-21T16:00:02+00:00"
+        },
+        {
+          "title": "China’s Memory-Chip Makers Will Take on the World in 2027",
+          "link": "https://spectrum.ieee.org/chinese-memory-industry",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-21T15:00:02+00:00"
+        },
+        {
+          "title": "Limiters To An AI Flow",
+          "link": "https://semiengineering.com/limiters-to-an-ai-flow/",
+          "source": "Semiconductor Engineering",
+          "published": "2026-12-21T08:01:51+00:00"
+        }
+      ]
+    },
+    {
+      "key": "auto",
+      "label": "자동차",
+      "count": 40,
+      "items": [
+        {
+          "title": "볼보코리아, 고객 개인정보 해킹 유출 가능성…“진심으로 사과”",
+          "link": "https://www.etnews.com/20270102000023",
+          "source": "전자신문",
+          "published": "2027-01-02T01:10:37+00:00"
+        },
+        {
+          "title": "SPACs are back, and robot makers are lining up to use them",
+          "link": "https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/",
+          "source": "TechCrunch",
+          "published": "2027-01-01T17:00:00+00:00"
+        },
+        {
+          "title": "트럼프, 캐나다 車관세 35%로 인상…부품도 35%",
+          "link": "https://www.etnews.com/20270101000108",
+          "source": "전자신문",
+          "published": "2027-01-01T11:22:52+00:00"
+        },
+        {
+          "title": "테슬라, 휴머노이드 로봇 '옵티머스' 3세대 공개",
+          "link": "https://www.etnews.com/20270101000106",
+          "source": "전자신문",
+          "published": "2027-01-01T11:18:29+00:00"
+        },
+        {
+          "title": "테슬라, 새해 첫날 모델3·Y 가격 최대 170만원 인상",
+          "link": "https://www.etnews.com/20270101000105",
+          "source": "전자신문",
+          "published": "2027-01-01T11:14:02+00:00"
+        },
+        {
+          "title": "EVs launching in Europe in 2027",
+          "link": "https://www.electrive.com/2027/01/01/tvs-launching-in-europe-in-2027/",
+          "source": "Electrive",
+          "published": "2027-01-01T11:00:00+00:00"
+        },
+        {
+          "title": "운전대 없는 사이버캡, 주행은 합격점…서비스는 숙제",
+          "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=726858",
+          "source": "디지털투데이",
+          "published": "2027-01-01T10:36:15+00:00"
+        },
+        {
+          "title": "中 전기차, 내수 부진 속 해외서 활로…승부처는 '수출'",
+          "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=726857",
+          "source": "디지털투데이",
+          "published": "2027-01-01T10:34:10+00:00"
+        },
+        {
+          "title": "르노코리아, 새해 그랑 콜레오스·필랑트 특별할부 제공",
+          "link": "https://www.etnews.com/20270101000069",
+          "source": "전자신문",
+          "published": "2027-01-01T02:42:29+00:00"
+        },
+        {
+          "title": "대한항공, 통합 후 새해 첫 고객맞이 행사…“든든한 하늘길 열것”",
+          "link": "https://www.etnews.com/20270101000067",
+          "source": "전자신문",
+          "published": "2027-01-01T02:29:03+00:00"
+        },
+        {
+          "title": "[신년사]이병래 남동구청장, '남동 대전환'…재정 안정·산업 혁신 총력",
+          "link": "https://www.etnews.com/20270101000052",
+          "source": "전자신문",
+          "published": "2027-01-01T01:22:13+00:00"
+        },
+        {
+          "title": "[신년사]정명근 화성시장 “대한민국의 미래, 화성에서 먼저 열겠다”",
+          "link": "https://www.etnews.com/20270101000048",
+          "source": "전자신문",
+          "published": "2027-01-01T01:04:16+00:00"
+        },
+        {
+          "title": "Trump hikes tariffs on cars, auto parts from Canada",
+          "link": "https://www.wardsauto.com/news/trump-hikes-tariffs-on-cars-auto-parts-from-canada/886824/",
+          "source": "WardsAuto",
+          "published": "2027-01-01T00:55:00+00:00"
+        },
+        {
+          "title": "Jetta M6: first drive of FAW-Volkswagen’s electric saloon in China",
+          "link": "https://www.electrive.com/2026/12/31/jetta-m6-first-drive-of-faw-volkswagens-electric-saloon-in-china/",
+          "source": "Electrive",
+          "published": "2026-12-31T12:00:26+00:00"
+        },
+        {
+          "title": "Stellantis exits StarPlus Energy in $812m deal with Samsung SDI",
+          "link": "https://www.just-auto.com/news/stellantis-exits-starplus-energy-812m-deal-samsung-sdi/",
+          "source": "Just Auto",
+          "published": "2026-12-31T11:16:13+00:00"
+        },
+        {
+          "title": "Hangzhou Jingtao invests additional funds in Li Auto chip unit",
+          "link": "https://www.just-auto.com/news/hangzhou-jingtao-additional-funds-li-auto-chip-unit/",
+          "source": "Just Auto",
+          "published": "2026-12-31T11:14:40+00:00"
+        },
+        {
+          "title": "China to subsidise NEV purchases under 2027 policy",
+          "link": "https://www.just-auto.com/news/china-subsidise-new-energy-vehicle-purchases/",
+          "source": "Just Auto",
+          "published": "2026-12-31T11:02:58+00:00"
+        },
+        {
+          "title": "Marelli wins US court approval for Chapter 11 proceedings",
+          "link": "https://www.just-auto.com/news/marelli-us-court-approval-chapter-11-proceedings/",
+          "source": "Just Auto",
+          "published": "2026-12-31T10:56:48+00:00"
+        },
+        {
+          "title": "中 지리차, 2027년 공장·매장에 AI 로봇 투입…자동차 넘어 로봇 기업으로",
+          "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=726764",
+          "source": "디지털투데이",
+          "published": "2026-12-31T06:35:00+00:00"
+        },
+        {
+          "title": "샤오펑 튜링 AI 칩, 폭스바겐 이어 중장비로…레벨4 자율주행 공동 개발",
+          "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=726754",
+          "source": "디지털투데이",
+          "published": "2026-12-31T06:05:00+00:00"
+        },
+        {
+          "title": "BYD, 1500kW 초급속 충전기 앞세워 스페인 공략",
+          "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=726782",
+          "source": "디지털투데이",
+          "published": "2026-12-31T05:03:14+00:00"
+        },
+        {
+          "title": "전기자전거 수입·유통 업체도 수리 책임진다…EU 새 규정에 공급망 부담",
+          "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=726756",
+          "source": "디지털투데이",
+          "published": "2026-12-31T04:31:00+00:00"
+        },
+        {
+          "title": "中 전기차 90%…2027년 전기차 시장 전망",
+          "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=726740",
+          "source": "디지털투데이",
+          "published": "2026-12-31T04:10:00+00:00"
+        },
+        {
+          "title": "30초마다 전기차 1대씩…테슬라 상하이 공장, 연간 생산량 100만대 돌파",
+          "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=726762",
+          "source": "디지털투데이",
+          "published": "2026-12-31T02:21:10+00:00"
+        },
+        {
+          "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+          "link": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+          "source": "TechCrunch",
+          "published": "2026-12-29T23:23:56+00:00"
+        },
+        {
+          "title": "Citroën Saxo Electric celebrates its 30th birthday",
+          "link": "https://www.electrive.com/2026/12/29/citroen-saxo-electric-celebrates-its-30th-birthday/",
+          "source": "Electrive",
+          "published": "2026-12-29T14:30:00+00:00"
+        },
+        {
+          "title": "ID. Up: VW confirms name of latest compact EV",
+          "link": "https://www.electrive.com/2026/12/29/id-up-vw-confirms-name-of-latest-compact-ev/",
+          "source": "Electrive",
+          "published": "2026-12-29T13:30:00+00:00"
+        },
+        {
+          "title": "Canada launches $1 billion funding round for zero-emission public transport",
+          "link": "https://www.electrive.com/2026/12/29/canada-launches-1-billion-funding-round-for-zero-emission-public-transport/",
+          "source": "Electrive",
+          "published": "2026-12-29T13:00:00+00:00"
+        },
+        {
+          "title": "Eranovum adopts Ampeco charging point management in three countries",
+          "link": "https://www.electrive.com/2026/12/29/eranovum-adopts-ampeco-charging-point-management-in-three-countries/",
+          "source": "Electrive",
+          "published": "2026-12-29T12:30:00+00:00"
+        },
+        {
+          "title": "Alpine A390 recall: manufacturer issues immediate driving ban for eSUV",
+          "link": "https://www.electrive.com/2026/12/29/alpine-a390-recall-manufacturer-issues-immediate-driving-ban-for-esuv/",
+          "source": "Electrive",
+          "published": "2026-12-29T11:30:00+00:00"
+        },
+        {
+          "title": "Volkswagen’s new ID. Up to debut Rivian-developed software",
+          "link": "https://www.wardsauto.com/news/volkswagens-new-id-up-to-debut-rivian-developed-software/886769/",
+          "source": "WardsAuto",
+          "published": "2026-12-29T11:02:00+00:00"
+        },
+        {
+          "title": "Electric Mercedes C-Class review: 510 kilometre range in winter",
+          "link": "https://www.electrive.com/2026/12/29/electric-mercedes-c-class-review-510-kilometre-range-in-winter/",
+          "source": "Electrive",
+          "published": "2026-12-29T11:00:00+00:00"
+        },
+        {
+          "title": "CIE Automotive agrees €230m takeover of Zanini Auto",
+          "link": "https://www.just-auto.com/news/cie-automotive-e230m-takeover-zanini-auto/",
+          "source": "Just Auto",
+          "published": "2026-12-29T09:13:05+00:00"
+        },
+        {
+          "title": "Minda partners with Hirain on vehicle electronics in India",
+          "link": "https://www.just-auto.com/news/minda-partners-hirain-vehicle-electronics-india/",
+          "source": "Just Auto",
+          "published": "2026-12-29T09:11:53+00:00"
+        },
+        {
+          "title": "Polestar 4 takes a new shape: Meet the Polestar 4 SUV",
+          "link": "https://www.just-auto.com/interview/polestar-4-takes-a-new-shape-meet-the-polestar-4-suv/",
+          "source": "Just Auto",
+          "published": "2026-12-24T12:06:24+00:00"
+        },
+        {
+          "title": "Nissan and Toyota to begin talks on cooperation – reports",
+          "link": "https://www.just-auto.com/news/nissan-and-toyota-to-begin-talks-on-cooperation-reports/",
+          "source": "Just Auto",
+          "published": "2026-12-24T11:01:46+00:00"
+        },
+        {
+          "title": "Tesla delivers its first Cybercab to a private customer",
+          "link": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+          "source": "TechCrunch",
+          "published": "2026-12-23T19:27:01+00:00"
+        },
+        {
+          "title": "Automakers committed billions of dollars in 2026 to bolster US manufacturing",
+          "link": "https://www.wardsauto.com/news/automakers-committed-billions-of-dollars-in-2026-to-bolster-us-manufacturin/886743/",
+          "source": "WardsAuto",
+          "published": "2026-12-23T19:25:00+00:00"
+        },
+        {
+          "title": "CarMax gears up for revamped tech foundation",
+          "link": "https://www.wardsauto.com/news/carmax-gears-up-for-revamped-tech-foundation/886666/",
+          "source": "WardsAuto",
+          "published": "2026-12-23T17:27:00+00:00"
+        },
+        {
+          "title": "Consumer confidence slumps amid stock market setback: Conference Board",
+          "link": "https://www.wardsauto.com/news/consumer-confidence-slumps-amid-stock-market-setback-conference-board/886748/",
+          "source": "WardsAuto",
+          "published": "2026-12-23T17:24:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "battery",
+      "label": "배터리",
+      "count": 28,
+      "items": [
+        {
+          "title": "에코프로비엠, SK온 양극재 공급계약 1.6조원으로 축소",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67642",
+          "source": "디일렉",
+          "published": "2026-12-31T11:48:45+00:00"
+        },
+        {
+          "title": "South Korean investors buy into Australian solar park with 220 MWh BESS",
+          "link": "https://www.ess-news.com/2026/12/31/south-korean-investors-buy-into-australian-solar-park-with-220-mwh-bess/",
+          "source": "ESS News",
+          "published": "2026-12-31T10:15:00+00:00"
+        },
+        {
+          "title": "Australian government funds 2 GWh pumped hydro project",
+          "link": "https://www.ess-news.com/2026/12/31/australian-government-funds-2-gwh-pumped-hydro-project/",
+          "source": "ESS News",
+          "published": "2026-12-31T07:00:00+00:00"
+        },
+        {
+          "title": "Chile approves 3.83 GWh battery storage project paired with wind and solar",
+          "link": "https://www.ess-news.com/2026/12/30/chile-approves-3-83-gwh-battery-storage-project-paired-with-wind-and-solar/",
+          "source": "ESS News",
+          "published": "2026-12-30T15:15:00+00:00"
+        },
+        {
+          "title": "삼성SDI, 스텔란티스 합작 종료...美 공장 ESS 확대",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67632",
+          "source": "디일렉",
+          "published": "2026-12-30T11:05:58+00:00"
+        },
+        {
+          "title": "엘앤에프, 새만금 이어 인도네시아서 전구체 확보",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67634",
+          "source": "디일렉",
+          "published": "2026-12-30T11:05:36+00:00"
+        },
+        {
+          "title": "최원근 더블유씨피 대표, 주가 급락에 자금부담 가중",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67621",
+          "source": "디일렉",
+          "published": "2026-12-30T08:02:53+00:00"
+        },
+        {
+          "title": "동진쎄미켐, PR 원료 핵심 공급사 삼양엔씨켐서 켐트로스로",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67608",
+          "source": "디일렉",
+          "published": "2026-12-30T07:22:45+00:00"
+        },
+        {
+          "title": "BYD introduces Flash Charging to its electric trucks",
+          "link": "https://www.electrive.com/2026/12/29/byd-introduces-flash-charging-to-its-electric-trucks/",
+          "source": "Electrive",
+          "published": "2026-12-29T10:00:00+00:00"
+        },
+        {
+          "title": "인도판 기가팩토리, 한국 협력사 회생신청에 골치",
+          "link": "https://www.thelec.kr/news/articleView.html?idxno=67552",
+          "source": "디일렉",
+          "published": "2026-12-29T08:54:43+00:00"
+        },
+        {
+          "title": "Spain’s first transmission-grid battery system completes construction",
+          "link": "https://www.ess-news.com/2026/12/29/spains-first-transmission-grid-battery-system-completes-construction/",
+          "source": "ESS News",
+          "published": "2026-12-29T08:30:00+00:00"
+        },
+        {
+          "title": "Qualitas Energy acquires 1.34 GWh solar-plus-storage project in Chile",
+          "link": "https://www.ess-news.com/2026/12/29/qualitas-energy-acquires-1-34-gwh-solar-plus-storage-project-in-chile/",
+          "source": "ESS News",
+          "published": "2026-12-29T07:45:00+00:00"
+        },
+        {
+          "title": "AES and TotalEnergies launch 552.4 MWh battery project in Dominican Republic",
+          "link": "https://www.ess-news.com/2026/12/28/aes-and-totalenergies-launch-552-4-mwh-battery-project-in-dominican-republic/",
+          "source": "ESS News",
+          "published": "2026-12-28T12:15:00+00:00"
+        },
+        {
+          "title": "India commissions 20.2 GWh of BESS capacity in 2026",
+          "link": "https://www.ess-news.com/2026/12/28/india-commissions-20-2-gwh-of-bess-capacity-in-2026/",
+          "source": "ESS News",
+          "published": "2026-12-28T10:15:00+00:00"
+        },
+        {
+          "title": "Year in Review: TWAICE on the BESS industry’s shifting approach to battery analytics",
+          "link": "https://www.energy-storage.news/year-in-review-twaice-on-the-bess-industrys-shifting-approach-to-battery-analytics/",
+          "source": "Energy-Storage.news",
+          "published": "2026-12-24T07:09:39+00:00"
+        },
+        {
+          "title": "Hithium and Rept Battero sign BESS deals in Thailand and Japan",
+          "link": "https://www.energy-storage.news/hithium-and-rept-battero-sign-bess-deals-in-thailand-and-japan/",
+          "source": "Energy-Storage.news",
+          "published": "2026-12-24T06:07:40+00:00"
+        },
+        {
+          "title": "Year in Review: Flow battery tech startup CMBLU on why the market needs more than lithium-ion",
+          "link": "https://www.energy-storage.news/year-in-review-organic-flow-battery-tech-startup-cmblu-on-why-the-market-needs-more-than-lithium-ion/",
+          "source": "Energy-Storage.news",
+          "published": "2026-12-23T13:38:05+00:00"
+        },
+        {
+          "title": "NeoVolta signs 9GWh supply agreement with US SK On subsidiary",
+          "link": "https://www.energy-storage.news/neovolta-signs-9gwh-supply-agreement-with-us-sk-on-subsidiary/",
+          "source": "Energy-Storage.news",
+          "published": "2026-12-23T13:19:16+00:00"
+        },
+        {
+          "title": "Italy awards 12 GW of battery storage in record 2028 Capacity Market auction [UPDATED]",
+          "link": "https://www.ess-news.com/2026/12/23/italy-awards-12-gw-of-battery-storage-in-record-2028-capacity-market-auction/",
+          "source": "ESS News",
+          "published": "2026-12-23T11:44:00+00:00"
+        },
+        {
+          "title": "Hithium announces new BESS for LDES era: an analysis and comparison",
+          "link": "https://www.energy-storage.news/hithium-announces-new-bess-for-ldes-era-an-analysis-and-comparison/",
+          "source": "Energy-Storage.news",
+          "published": "2026-12-23T10:08:44+00:00"
+        },
+        {
+          "title": "Nio to use 46-millimetre CATL cells from 2028 onwards",
+          "link": "https://www.electrive.com/2026/12/23/nio-to-use-46-millimetre-catl-cells-from-2028-onwards/",
+          "source": "Electrive",
+          "published": "2026-12-23T10:04:46+00:00"
+        },
+        {
+          "title": "India’s standalone battery storage tenders risk a race to the bottom on tariffs, IEEFA says",
+          "link": "https://www.energy-storage.news/indias-standalone-battery-storage-tenders-risk-a-race-to-the-bottom-on-tariffs-ieefa-says/",
+          "source": "Energy-Storage.news",
+          "published": "2026-12-23T09:27:41+00:00"
+        },
+        {
+          "title": "Global BESS deployments: down 5% in November, but up 41% year-to-date",
+          "link": "https://www.energy-storage.news/global-bess-deployments-down-5-in-november-but-up-41-year-to-date/",
+          "source": "Energy-Storage.news",
+          "published": "2026-12-22T15:05:21+00:00"
+        },
+        {
+          "title": "Texas regulator clears cost recovery for six Xcel BESS project PPAs across three states",
+          "link": "https://www.energy-storage.news/texas-regulator-clears-cost-recovery-for-six-xcel-bess-project-ppas-across-three-states/",
+          "source": "Energy-Storage.news",
+          "published": "2026-12-22T14:07:16+00:00"
+        },
+        {
+          "title": "“I’m waiting for my batteries”: Renault boss loses patience with Verkor",
+          "link": "https://www.electrive.com/2026/12/22/im-waiting-for-my-batteries-renault-boss-loses-patience-with-verkor/",
+          "source": "Electrive",
+          "published": "2026-12-22T13:00:00+00:00"
+        },
+        {
+          "title": "Trump keeps Minnesota coal plant open amid its clean energy transition",
+          "link": "https://www.canarymedia.com/articles/fossil-fuels/trump-keeps-minnesota-coal-plant-open",
+          "source": "Canary Media",
+          "published": "2026-12-21T20:00:00+00:00"
+        },
+        {
+          "title": "Posco Future M signs graphite contract worth around €295 million Euros",
+          "link": "https://www.electrive.com/2026/12/21/posco-future-m-signs-graphite-contract-worth-around-e295-million-euros/",
+          "source": "Electrive",
+          "published": "2026-12-21T14:05:10+00:00"
+        },
+        {
+          "title": "Equipmake and Hillcrest target smaller batteries with new 800V inverter",
+          "link": "https://www.electrive.com/2026/12/19/equipmake-and-hillcrest-target-smaller-batteries-with-new-800v-inverter/",
+          "source": "Electrive",
+          "published": "2026-12-19T10:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "key": "robot",
+      "label": "로봇",
+      "count": 24,
+      "items": [
+        {
+          "title": "SPACs are back, and robot makers are lining up to use them",
+          "link": "https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/",
+          "source": "TechCrunch",
+          "published": "2027-01-01T17:00:00+00:00"
+        },
+        {
+          "title": "Is your organization ready for robots?",
+          "link": "https://www.therobotreport.com/is-your-organization-ready-for-robots/",
+          "source": "The Robot Report",
+          "published": "2026-12-31T21:14:21+00:00"
+        },
+        {
+          "title": "피지컬 AI가 여는 '정미년' 새해 …2027 로봇 산업 주요 트렌드",
+          "link": "https://www.irobotnews.com/news/articleView.html?idxno=50370",
+          "source": "로봇신문",
+          "published": "2026-12-31T09:27:11+00:00"
+        },
+        {
+          "title": "조영훈 로봇산업진흥원장, “2027년 로봇 실증 넘어 실제 구매·매출로 이어지는 해 만들겠다”",
+          "link": "https://www.irobotnews.com/news/articleView.html?idxno=50376",
+          "source": "로봇신문",
+          "published": "2026-12-31T09:26:48+00:00"
+        },
+        {
+          "title": "[연말특집] 국내 로봇 상장사 시총 33조원으로 마감…로보티즈, 두산 제치고 2위",
+          "link": "https://www.irobotnews.com/news/articleView.html?idxno=50379",
+          "source": "로봇신문",
+          "published": "2026-12-31T09:26:36+00:00"
+        },
+        {
+          "title": "푸두로보틱스, 약 1억 5000만 달러 신규 투자 유치… 기업가치 20억 달러 돌파",
+          "link": "https://www.irobotnews.com/news/articleView.html?idxno=50366",
+          "source": "로봇신문",
+          "published": "2026-12-31T03:42:04+00:00"
+        },
+        {
+          "title": "카운터포인트리서치, \"2035년 글로벌 피지컬 AI 출하량 3500만 대 돌파\"",
+          "link": "https://www.irobotnews.com/news/articleView.html?idxno=50365",
+          "source": "로봇신문",
+          "published": "2026-12-31T03:39:05+00:00"
+        },
+        {
+          "title": "Why demos don’t ship: Inside Anyware Robotics’ deployment engine for physical AI",
+          "link": "https://www.therobotreport.com/why-demos-dont-ship-inside-anyware-robotics-deployment-engine-for-physical-ai/",
+          "source": "The Robot Report",
+          "published": "2026-12-30T21:19:04+00:00"
+        },
+        {
+          "title": "中 충칭 병원, 휴머노이드 로봇으로 항암치료제 시술 모니터링",
+          "link": "https://www.irobotnews.com/news/articleView.html?idxno=50364",
+          "source": "로봇신문",
+          "published": "2026-12-30T18:28:56+00:00"
+        },
+        {
+          "title": "美 FF EAI 로보틱스, 캘리포니아 공장서 로봇 시범 생산 시작",
+          "link": "https://www.irobotnews.com/news/articleView.html?idxno=50363",
+          "source": "로봇신문",
+          "published": "2026-12-30T18:23:54+00:00"
+        },
+        {
+          "title": "中 초소형 휴머노이드 기업 피규로봇, 200억 투자 유치",
+          "link": "https://www.irobotnews.com/news/articleView.html?idxno=50360",
+          "source": "로봇신문",
+          "published": "2026-12-30T17:42:38+00:00"
+        },
+        {
+          "title": "10 robotics funding deals worth more than $1B in 2026",
+          "link": "https://www.therobotreport.com/10-robotics-funding-deals-worth-more-than-1b-in-2026/",
+          "source": "The Robot Report",
+          "published": "2026-12-29T22:19:22+00:00"
+        },
+        {
+          "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+          "link": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+          "source": "TechCrunch",
+          "published": "2026-12-29T20:15:00+00:00"
+        },
+        {
+          "title": "10 most popular robotics stories of 2026",
+          "link": "https://www.therobotreport.com/10-most-popular-robotics-stories-of-2026/",
+          "source": "The Robot Report",
+          "published": "2026-12-28T20:03:10+00:00"
+        },
+        {
+          "title": "Robotics Summit 2027 call for speakers ends Dec. 30",
+          "link": "https://www.therobotreport.com/robotics-summit-2027-opens-call-for-speakers/",
+          "source": "The Robot Report",
+          "published": "2026-12-28T17:04:21+00:00"
+        },
+        {
+          "title": "Video Friday: Happy Robot Holidays 2026!",
+          "link": "https://spectrum.ieee.org/video-friday-christmas-robot-2026",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-25T17:00:02+00:00"
+        },
+        {
+          "title": "Humanoid Robots Take a Step Back From Legs",
+          "link": "https://spectrum.ieee.org/wheeled-humanoid-robot",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-24T14:00:03+00:00"
+        },
+        {
+          "title": "Finding tiny lung tumors is just the beginning for Intuitive’s Ion robot",
+          "link": "https://www.therobotreport.com/finding-tiny-lung-tumors-just-the-beginning-for-intuitives-ion-robot/",
+          "source": "The Robot Report",
+          "published": "2026-12-23T20:26:49+00:00"
+        },
+        {
+          "title": "The Top 5 Robotics Stories of 2026",
+          "link": "https://spectrum.ieee.org/top-robots-stories-2026",
+          "source": "IEEE Spectrum",
+          "published": "2026-12-23T15:00:02+00:00"
+        },
+        {
+          "title": "Legged robots for the next decade: From locomotion to mission-ready systems",
+          "link": "https://www.science.org/doi/abs/10.1126/scirobotics.aej8964?af=R",
+          "source": "Science Robotics",
+          "published": "2026-12-23T08:00:00+00:00"
+        },
+        {
+          "title": "Small drones: From agile flight to embodied autonomy",
+          "link": "https://www.science.org/doi/abs/10.1126/scirobotics.ael8602?af=R",
+          "source": "Science Robotics",
+          "published": "2026-12-23T08:00:00+00:00"
+        },
+        {
+          "title": "Reflecting on a decade of Science Robotics",
+          "link": "https://www.science.org/doi/abs/10.1126/scirobotics.aeo3622?af=R",
+          "source": "Science Robotics",
+          "published": "2026-12-23T08:00:00+00:00"
+        },
+        {
+          "title": "Why scaling robotics in 2027 requires more than AI",
+          "link": "https://www.therobotreport.com/why-scaling-robotics-in-2027-requires-more-than-ai/",
+          "source": "The Robot Report",
+          "published": "2026-12-22T19:00:23+00:00"
+        },
+        {
+          "title": "The 2026 robotics year in review",
+          "link": "https://www.therobotreport.com/the-2026-robotics-year-in-review/",
+          "source": "The Robot Report",
+          "published": "2026-12-21T17:32:40+00:00"
+        }
+      ]
+    }
+  ]
+}
